@@ -71,7 +71,7 @@ struct GoalsTests {
 
     @Test func goalsStaySavedAfterRestart() throws {
         let settings = SettingsStore(database: try TestHelpers.makeDatabase())
-        GoalsStore(settings: settings).save(DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 7.5))
+        try GoalsStore(settings: settings).save(DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 7.5))
 
         // a new store on the same database = the app opening again
         #expect(GoalsStore(settings: settings).goals == DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 7.5))
@@ -80,12 +80,22 @@ struct GoalsTests {
     @Test func goalsCanBeChangedAndCleared() throws {
         let settings = SettingsStore(database: try TestHelpers.makeDatabase())
         let store = GoalsStore(settings: settings)
-        store.save(DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 8))
-        store.save(DailyGoals(calories: 2000, proteinGrams: nil, sleepHours: 8))
+        try store.save(DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 8))
+        try store.save(DailyGoals(calories: 2000, proteinGrams: nil, sleepHours: 8))
 
         let reopened = GoalsStore(settings: settings)
         #expect(reopened.goals.calories == 2000)
         #expect(reopened.goals.proteinGrams == nil)
+    }
+
+    @Test func failedSaveKeepsOldGoals() throws {
+        let database = try TestHelpers.makeDatabase()
+        let store = GoalsStore(settings: SettingsStore(database: database))
+        try store.save(DailyGoals(calories: 2400, proteinGrams: 180, sleepHours: 7.5))
+
+        database.close()   // every write fails after this
+        #expect(throws: (any Error).self) { try store.save(DailyGoals(calories: 2000)) }
+        #expect(store.goals.calories == 2400)   // the screen keeps showing what's really saved
     }
 
     @Test func summaryText() {

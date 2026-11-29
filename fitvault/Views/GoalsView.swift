@@ -73,7 +73,7 @@ struct GoalsView: View {
     private func save() {
         do {
             let goals = try form.makeGoals()
-            store.save(goals)
+            try store.save(goals)
             typing = false
             savedMessage = "goals saved."
         } catch let formProblem as FormProblem {
@@ -81,6 +81,7 @@ struct GoalsView: View {
             savedMessage = nil
         } catch {
             problem = "something went wrong saving. please try again."
+            savedMessage = nil
         }
     }
 

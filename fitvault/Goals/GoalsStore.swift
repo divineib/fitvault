@@ -26,19 +26,22 @@ final class GoalsStore: ObservableObject {
         )
     }
 
-    // saves new goals. a nil goal is removed from the database.
-    func save(_ newGoals: DailyGoals) {
-        store(newGoals.calories.map(String.init), as: Keys.calories)
-        store(newGoals.proteinGrams.map(String.init), as: Keys.protein)
-        store(newGoals.sleepHours.map { String($0) }, as: Keys.sleep)
+    // saves new goals as one unit. a nil goal is removed from the database.
+    // if any write fails, nothing is kept, the goals stay as they were, and the error is passed on.
+    func save(_ newGoals: DailyGoals) throws {
+        try settings.database.transaction {
+            try store(newGoals.calories.map(String.init), as: Keys.calories)
+            try store(newGoals.proteinGrams.map(String.init), as: Keys.protein)
+            try store(newGoals.sleepHours.map { String($0) }, as: Keys.sleep)
+        }
         goals = newGoals
     }
 
-    private func store(_ value: String?, as name: String) {
+    private func store(_ value: String?, as name: String) throws {
         if let value {
-            settings.set(name, to: value)
+            try settings.setOrFail(name, to: value)
         } else {
-            settings.remove(name)
+            try settings.removeOrFail(name)
         }
     }
 }
