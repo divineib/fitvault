@@ -16,9 +16,9 @@ the full list of user stories for fitvault, in priority order within each sprint
 as a user, i want my health data stored encrypted on my phone so that no one can read it if they get my device.
 
 acceptance criteria:
-- [ ] the database file can't be opened with a normal sqlite viewer
-- [ ] no encryption key is hardcoded in the code or the repo. the key lives in the keychain
-- [ ] saved data still loads after the app is closed and reopened
+- [x] the database file can't be opened with a normal sqlite viewer
+- [x] no encryption key is hardcoded in the code or the repo. the key lives in the keychain
+- [x] saved data still loads after the app is closed and reopened
 
 ---
 
@@ -31,9 +31,9 @@ acceptance criteria:
 as a user, i want to lock the app with a pin or face id so that people using my phone can't open my logs.
 
 acceptance criteria:
-- [ ] the app asks for the pin or face id on every launch and after 2 minutes in the background
-- [ ] after 5 wrong pins, entry is blocked for 30 seconds
-- [ ] the pin is stored as a salted hash, never as plain text
+- [x] the app asks for the pin or face id on every launch and after 2 minutes in the background
+- [x] after 5 wrong pins, entry is blocked for 30 seconds
+- [x] the pin is stored as a salted hash, never as plain text
 
 ---
 
@@ -46,9 +46,9 @@ acceptance criteria:
 as a lifter, i want to log a workout with exercises, sets, reps, and weight so that i can track what i did.
 
 acceptance criteria:
-- [ ] a workout with 5 exercises can be logged in under 2 minutes
-- [ ] each set saves its reps and weight
-- [ ] workouts show in history newest first and can be edited or deleted
+- [x] a workout with 5 exercises can be logged in under 2 minutes
+- [x] each set saves its reps and weight
+- [x] workouts show in history newest first and can be edited or deleted
 
 ---
 
@@ -61,9 +61,9 @@ acceptance criteria:
 as a user, i want to log my meals with calories and protein so that i know what i'm eating each day.
 
 acceptance criteria:
-- [ ] calories and protein are required. carbs and fat are optional
-- [ ] daily totals update right after saving
-- [ ] blank or negative calories are rejected with a clear message
+- [x] calories and protein are required. carbs and fat are optional
+- [x] daily totals update right after saving
+- [x] blank or negative calories are rejected with a clear message
 
 ---
 
@@ -93,9 +93,9 @@ acceptance criteria:
 as a user, i want to set daily goals for calories, protein, and sleep so that the app can tell me if i'm on track.
 
 acceptance criteria:
-- [ ] goals can be set and changed
-- [ ] goals stay saved after restarting the app
-- [ ] goals only accept positive numbers
+- [x] goals can be set and changed
+- [x] goals stay saved after restarting the app
+- [x] goals only accept positive numbers
 
 ---
 
@@ -198,6 +198,7 @@ as a user, i want to export or delete all my data so that i stay in control of i
 
 acceptance criteria:
 - [ ] export creates a csv file for each log type
+- [ ] the app switcher cover also shows while the export share sheet is up
 - [ ] delete-all asks for the pin first, then a final confirm
 - [ ] after deleting, the database is empty and the app goes back to first-time setup
 
@@ -227,9 +228,10 @@ acceptance criteria:
 as a user, i want fitvault to hide my logs when it's in the app switcher so that people near my phone can't see my data without unlocking.
 
 acceptance criteria:
-- [ ] the app switcher preview shows a plain cover, not workout or health data
-- [ ] the cover also shows while the face id prompt or the system share sheet is up
-- [ ] the app still opens to the lock screen or the last screen as before
+- [x] the app switcher preview shows a plain cover, not workout or health data
+- [x] the cover also shows while the face id prompt is up
+  - the share sheet check moved to us13, since the app has no sharing yet
+- [x] the app still opens to the lock screen or the last screen as before
 
 added after the sprint 1 self-test: the app switcher showed workout names and dates (finding 1).
 
@@ -261,9 +263,9 @@ added after the sprint 1 self-test: typing exercise names was the slowest part o
 as a user, i want a chance to undo or cancel before a workout is deleted so that one slip doesn't lose my log.
 
 acceptance criteria:
-- [ ] swipe-to-delete asks to confirm or offers an undo for a few seconds
-- [ ] the delete confirm popup has a visible cancel button
-- [ ] a deleted workout's exercises and sets are still removed from the database
+- [x] swipe-to-delete asks to confirm or offers an undo for a few seconds
+- [x] the delete confirm popup has a visible cancel button
+- [x] a deleted workout's exercises and sets are still removed from the database
 
 added after the sprint 1 self-test: swipe-delete had no confirm or undo, and the editor's delete popup had no visible cancel (findings 3 and 4).
 
