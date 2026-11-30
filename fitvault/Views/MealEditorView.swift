@@ -1,6 +1,7 @@
 // file: MealEditorView.swift
 // what: the screen for adding a meal. calories and protein are required, carbs and fat are optional.
-// story: us04
+//       "search food" can fill the numbers in from the usda food database (us05).
+// story: us04, us05
 
 import SwiftUI
 
@@ -10,6 +11,7 @@ struct MealEditorView: View {
 
     @State private var form = MealForm()
     @State private var problem: String?
+    @State private var searchingFood = false
 
     // true while the keyboard is up, so we can show a "done" button for the number pad
     @FocusState private var typing: Bool
@@ -17,6 +19,16 @@ struct MealEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Button {
+                        searchingFood = true
+                    } label: {
+                        Label("search food", systemImage: "magnifyingglass")
+                    }
+                } footer: {
+                    Text("only the words you search for are sent to the usda food database.")
+                }
+
                 Section {
                     TextField("name, like chicken and rice", text: $form.name)
                         .textInputAutocapitalization(.never)
@@ -45,6 +57,11 @@ struct MealEditorView: View {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("done") { typing = false }
+                }
+            }
+            .sheet(isPresented: $searchingFood) {
+                FoodSearchView { food, serving in
+                    form.fill(with: food, serving: serving)
                 }
             }
             .alert("can't save yet", isPresented: showingProblem) {
