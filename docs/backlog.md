@@ -76,11 +76,11 @@ acceptance criteria:
 as a user, i want to search for a food and pull its nutrition info so that i don't have to type the numbers in myself.
 
 acceptance criteria:
-- [ ] results come back within 3 seconds on a normal connection
-- [ ] picking a result fills in calories and protein for the chosen serving
-- [ ] if offline or the api fails, the app shows a message and still allows manual entry
-- [ ] only the search term leaves the phone
-- [ ] the api key is not committed to the public repo
+- [x] results come back within 3 seconds on a normal connection
+- [x] picking a result fills in calories and protein for the chosen serving
+- [x] if offline or the api fails, the app shows a message and still allows manual entry
+- [x] only the search term leaves the phone
+- [x] the api key is not committed to the public repo
 
 ---
 
