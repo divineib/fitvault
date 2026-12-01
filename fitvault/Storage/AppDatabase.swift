@@ -1,6 +1,6 @@
 // file: AppDatabase.swift
 // what: knows where the app's database file lives and creates its tables.
-// story: us01, us03, us04
+// story: us01, us03, us04, us09
 
 import Foundation
 
@@ -79,6 +79,15 @@ enum AppDatabase {
                 protein_g REAL NOT NULL,
                 carbs_g REAL,
                 fat_g REAL
+            );
+            """)
+
+        // us09: sleep. the date ("2026-11-30") is the key, so each date has only one entry.
+        try db.execute("""
+            CREATE TABLE IF NOT EXISTS sleep (
+                day TEXT PRIMARY KEY,
+                hours REAL NOT NULL,
+                rating INTEGER NOT NULL
             );
             """)
     }

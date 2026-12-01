@@ -138,8 +138,8 @@ acceptance criteria:
 as a user, i want to log my sleep and rate how well i slept so that i can see how sleep affects my training.
 
 acceptance criteria:
-- [ ] saves hours (0 to 24) and a rating from 1 to 5
-- [ ] only one sleep entry per date. adding a second asks to replace the first
+- [x] saves hours (0 to 24) and a rating from 1 to 5
+- [x] only one sleep entry per date. adding a second asks to replace the first
 
 ---
 
