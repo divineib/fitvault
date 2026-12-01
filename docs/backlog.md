@@ -152,9 +152,9 @@ acceptance criteria:
 as a user, i want to log my body weight so that i can see if i'm moving toward my goal.
 
 acceptance criteria:
-- [ ] saves weight with a date
-- [ ] switching between lbs and kg converts all values correctly
-- [ ] shows the change from the last entry
+- [x] saves weight with a date
+- [x] switching between lbs and kg converts all values correctly
+- [x] shows the change from the last entry
 
 ---
 

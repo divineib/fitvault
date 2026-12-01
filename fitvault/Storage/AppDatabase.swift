@@ -1,6 +1,6 @@
 // file: AppDatabase.swift
 // what: knows where the app's database file lives and creates its tables.
-// story: us01, us03, us04, us09
+// story: us01, us03, us04, us09, us10
 
 import Foundation
 
@@ -88,6 +88,15 @@ enum AppDatabase {
                 day TEXT PRIMARY KEY,
                 hours REAL NOT NULL,
                 rating INTEGER NOT NULL
+            );
+            """)
+
+        // us10: body weight, always saved in lbs
+        try db.execute("""
+            CREATE TABLE IF NOT EXISTS weights (
+                id TEXT PRIMARY KEY,
+                date REAL NOT NULL,
+                pounds REAL NOT NULL
             );
             """)
     }

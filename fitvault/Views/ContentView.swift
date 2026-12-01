@@ -1,6 +1,6 @@
 // file: ContentView.swift
 // what: the main screen once unlocked: workouts, meals, body, and settings tabs.
-// story: us01, us02, us03, us04, us09
+// story: us01, us02, us03, us04, us09, us10
 
 import SwiftUI
 
@@ -31,4 +31,5 @@ struct ContentView: View {
         .environmentObject(model.goals!)
         .environmentObject(model.meals!)
         .environmentObject(model.sleep!)
+        .environmentObject(model.weight!)
 }
