@@ -1,0 +1,10 @@
+// file: app.xcconfig
+// what: build settings for the app target. the usda api key comes from secrets.xcconfig,
+//       which is git-ignored so the key never ends up in the public repo.
+// story: us05
+
+// blank by default, so the project still builds without a key (food search then says it isn't set up)
+USDA_API_KEY =
+
+// the "?" means: use the file if it's there, skip it if it isn't
+#include? "secrets.xcconfig"

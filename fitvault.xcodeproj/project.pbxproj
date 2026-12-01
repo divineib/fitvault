@@ -21,6 +21,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F1000000000000000000A050 /* app.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = app.xcconfig; sourceTree = "<group>"; };
+		F1000000000000000000A052 /* secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = secrets.example.xcconfig; sourceTree = "<group>"; };
+		F1000000000000000000A053 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F1000000000000000000A006 /* fitvault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fitvault.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1000000000000000000A007 /* fitvaultTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fitvaultTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -60,10 +63,21 @@
 		F1000000000000000000A002 = {
 			isa = PBXGroup;
 			children = (
+				F1000000000000000000A051 /* Config */,
 				F1000000000000000000A004 /* fitvault */,
 				F1000000000000000000A005 /* fitvaultTests */,
 				F1000000000000000000A003 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		F1000000000000000000A051 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000A050 /* app.xcconfig */,
+				F1000000000000000000A052 /* secrets.example.xcconfig */,
+				F1000000000000000000A053 /* Info.plist */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		F1000000000000000000A003 /* Products */ = {
@@ -253,6 +267,7 @@
 		};
 		F1000000000000000000A034 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F1000000000000000000A050 /* app.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -262,6 +277,7 @@
 					"SQLITE_HAS_CODEC=1",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = fitvault;
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "fitvault uses face id to unlock your logs.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -283,6 +299,7 @@
 		};
 		F1000000000000000000A035 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F1000000000000000000A050 /* app.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -292,6 +309,7 @@
 					"SQLITE_HAS_CODEC=1",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = fitvault;
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "fitvault uses face id to unlock your logs.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

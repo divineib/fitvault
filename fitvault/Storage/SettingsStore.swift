@@ -20,14 +20,24 @@ struct SettingsStore {
 
     // saves a setting, replacing the old value
     func set(_ name: String, to value: String) {
-        try? database.execute(
+        try? setOrFail(name, to: value)
+    }
+
+    // removes a setting
+    func remove(_ name: String) {
+        try? removeOrFail(name)
+    }
+
+    // same as set, but passes on a database error instead of hiding it
+    func setOrFail(_ name: String, to value: String) throws {
+        try database.execute(
             "INSERT OR REPLACE INTO settings (name, value) VALUES (?, ?);",
             [.text(name), .text(value)]
         )
     }
 
-    // removes a setting
-    func remove(_ name: String) {
-        try? database.execute("DELETE FROM settings WHERE name = ?;", [.text(name)])
+    // same as remove, but passes on a database error instead of hiding it
+    func removeOrFail(_ name: String) throws {
+        try database.execute("DELETE FROM settings WHERE name = ?;", [.text(name)])
     }
 }
