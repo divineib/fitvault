@@ -30,7 +30,7 @@ struct GoalsForm: Equatable {
     init(goals: DailyGoals) {
         calories = goals.calories.map(String.init) ?? ""
         protein = goals.proteinGrams.map(String.init) ?? ""
-        sleep = goals.sleepHours.map { $0.formatted(.number.precision(.fractionLength(0...1)).grouping(.never)) } ?? ""
+        sleep = goals.sleepHours.map(SleepText.text) ?? ""
     }
 
     // checks every box and builds the goals to save. throws a FormProblem if something is wrong.
@@ -61,5 +61,13 @@ struct GoalsForm: Equatable {
             throw FormProblem(message: "sleep goal must be more than 0 and up to 24 hours.")
         }
         return value
+    }
+}
+
+// sleep hours as plain text, like "8" or "7.25". always uses "." and never rounds,
+// so the goals screen shows exactly what was saved and reads it back the same way.
+enum SleepText {
+    static func text(_ hours: Double) -> String {
+        hours == hours.rounded() ? String(Int(hours)) : String(hours)
     }
 }

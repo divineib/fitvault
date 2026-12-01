@@ -67,6 +67,16 @@ struct GoalsTests {
         #expect(try GoalsForm(goals: goals).makeGoals() == goals)
     }
 
+    @Test func sleepGoalShowsExactlyAsSaved() throws {
+        for hours in [7.25, 0.04, 8, 7.5] {
+            let goals = DailyGoals(calories: nil, proteinGrams: nil, sleepHours: hours)
+            #expect(try GoalsForm(goals: goals).makeGoals() == goals)   // reopening and saving keeps the value
+        }
+        #expect(GoalsForm(goals: DailyGoals(sleepHours: 8)).sleep == "8")
+        #expect(GoalsForm(goals: DailyGoals(sleepHours: 7.25)).sleep == "7.25")
+        #expect(GoalsSummary.text(for: DailyGoals(sleepHours: 7.25)) == "7.25 h")
+    }
+
     // MARK: saving
 
     @Test func goalsStaySavedAfterRestart() throws {

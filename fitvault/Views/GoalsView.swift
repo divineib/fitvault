@@ -90,14 +90,14 @@ struct GoalsView: View {
     }
 }
 
-// a short summary for the settings list, like "2,400 kcal · 180 g · 8 h"
+// a short summary for the settings list, like "2400 kcal · 180 g · 7.5 h"
 enum GoalsSummary {
     static func text(for goals: DailyGoals) -> String {
         var parts: [String] = []
         if let calories = goals.calories { parts.append("\(calories) kcal") }
         if let protein = goals.proteinGrams { parts.append("\(protein) g") }
         if let sleep = goals.sleepHours {
-            parts.append("\(sleep.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))) h")
+            parts.append("\(SleepText.text(sleep)) h")
         }
         return parts.isEmpty ? "not set" : parts.joined(separator: " · ")
     }
