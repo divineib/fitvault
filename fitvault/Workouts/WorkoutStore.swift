@@ -1,6 +1,6 @@
 // file: WorkoutStore.swift
 // what: saves, loads, edits, and deletes workouts in the encrypted database.
-// story: us03
+// story: us03, us19
 
 import Foundation
 
@@ -37,15 +37,25 @@ final class WorkoutStore: ObservableObject {
 
             for (position, exercise) in workout.exercises.enumerated() {
                 try database.execute(
-                    "INSERT INTO exercises (workout_id, position, name) VALUES (?, ?, ?);",
-                    [.text(workout.id), .int(Int64(position)), .text(exercise.name)]
+                    """
+                    INSERT INTO exercises (workout_id, position, name, kind, duration_seconds, speed_mph, incline_percent)
+                    VALUES (?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    [
+                        .text(workout.id), .int(Int64(position)), .text(exercise.name),
+                        .text(exercise.kind.rawValue),
+                        exercise.durationSeconds.map { .int(Int64($0)) } ?? .null,
+                        exercise.speedMph.map { .double($0) } ?? .null,
+                        exercise.inclinePercent.map { .double($0) } ?? .null,
+                    ]
                 )
                 let exerciseId = database.lastInsertId
 
                 for (setPosition, set) in exercise.sets.enumerated() {
                     try database.execute(
-                        "INSERT INTO workout_sets (exercise_id, position, reps, weight_lbs) VALUES (?, ?, ?, ?);",
-                        [.int(exerciseId), .int(Int64(setPosition)), .int(Int64(set.reps)), .double(set.weight)]
+                        "INSERT INTO workout_sets (exercise_id, position, reps, weight_lbs, seconds) VALUES (?, ?, ?, ?, ?);",
+                        [.int(exerciseId), .int(Int64(setPosition)), .int(Int64(set.reps)), .double(set.weight),
+                         set.seconds.map { .int(Int64($0)) } ?? .null]
                     )
                 }
             }
@@ -77,24 +87,31 @@ final class WorkoutStore: ObservableObject {
 
     private func loadExercises(workoutId: String) throws -> [Exercise] {
         let rows = try database.query(
-            "SELECT id, name FROM exercises WHERE workout_id = ? ORDER BY position;",
+            """
+            SELECT id, name, kind, duration_seconds, speed_mph, incline_percent
+            FROM exercises WHERE workout_id = ? ORDER BY position;
+            """,
             [.text(workoutId)]
         )
         return try rows.map { row in
             Exercise(
                 name: row.text("name") ?? "",
-                sets: try loadSets(exerciseId: Int64(row.int("id") ?? 0))
+                sets: try loadSets(exerciseId: Int64(row.int("id") ?? 0)),
+                kind: ExerciseKind(rawValue: row.text("kind") ?? "") ?? .lifting,
+                durationSeconds: row.int("duration_seconds"),
+                speedMph: row.double("speed_mph"),
+                inclinePercent: row.double("incline_percent")
             )
         }
     }
 
     private func loadSets(exerciseId: Int64) throws -> [WorkoutSet] {
         let rows = try database.query(
-            "SELECT reps, weight_lbs FROM workout_sets WHERE exercise_id = ? ORDER BY position;",
+            "SELECT reps, weight_lbs, seconds FROM workout_sets WHERE exercise_id = ? ORDER BY position;",
             [.int(exerciseId)]
         )
         return rows.map { row in
-            WorkoutSet(reps: row.int("reps") ?? 0, weight: row.double("weight_lbs") ?? 0)
+            WorkoutSet(reps: row.int("reps") ?? 0, weight: row.double("weight_lbs") ?? 0, seconds: row.int("seconds"))
         }
     }
 }

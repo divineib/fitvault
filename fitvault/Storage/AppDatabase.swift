@@ -1,6 +1,6 @@
 // file: AppDatabase.swift
 // what: knows where the app's database file lives and creates its tables.
-// story: us01, us03, us04, us09, us10
+// story: us01, us03, us04, us09, us10, us19
 
 import Foundation
 
@@ -91,6 +91,14 @@ enum AppDatabase {
             );
             """)
 
+        // us19: timed exercises and set times. these columns are added to tables that may
+        // already hold workouts, so old workouts keep working (they count as lifting).
+        try addColumnIfMissing("kind", type: "TEXT NOT NULL DEFAULT 'lifting'", to: "exercises", in: db)
+        try addColumnIfMissing("duration_seconds", type: "INTEGER", to: "exercises", in: db)
+        try addColumnIfMissing("speed_mph", type: "REAL", to: "exercises", in: db)
+        try addColumnIfMissing("incline_percent", type: "REAL", to: "exercises", in: db)
+        try addColumnIfMissing("seconds", type: "INTEGER", to: "workout_sets", in: db)
+
         // us10: body weight, always saved in lbs
         try db.execute("""
             CREATE TABLE IF NOT EXISTS weights (
@@ -99,5 +107,13 @@ enum AppDatabase {
                 pounds REAL NOT NULL
             );
             """)
+    }
+
+    // adds a column to a table only if it isn't there yet (sqlite has no "if not exists" for columns)
+    static func addColumnIfMissing(_ column: String, type: String, to table: String, in db: Database) throws {
+        let columns = try db.query("PRAGMA table_info(\(table));").compactMap { $0.text("name") }
+        if !columns.contains(column) {
+            try db.execute("ALTER TABLE \(table) ADD COLUMN \(column) \(type);")
+        }
     }
 }

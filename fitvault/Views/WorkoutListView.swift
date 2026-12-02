@@ -1,7 +1,7 @@
 // file: WorkoutListView.swift
 // what: workout history, newest first. tap a workout to edit it, swipe to delete (after a confirm),
-//       + to log a new one.
-// story: us03, us17
+//       + to log a new one. timed exercises show their length (us19).
+// story: us03, us17, us19
 
 import SwiftUI
 
@@ -100,10 +100,11 @@ struct WorkoutRow: View {
             Text(summary)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text(workout.exercises.map(\.name).joined(separator: ", "))
+            // us19: timed exercises show their length, like "incline walk 30 min"
+            Text(workout.exercises.map(TimeText.summary).joined(separator: ", "))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
+                .lineLimit(2)
         }
         .padding(.vertical, 2)
     }
