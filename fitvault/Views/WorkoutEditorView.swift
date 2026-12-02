@@ -1,7 +1,8 @@
 // file: WorkoutEditorView.swift
 // what: the screen for logging a new workout or editing a saved one.
 //       "add set" copies the last set so a full workout can be logged quickly.
-// story: us03, us17
+//       while typing an exercise name, names from past workouts show below it (us16).
+// story: us03, us16, us17
 
 import SwiftUI
 
@@ -86,7 +87,18 @@ struct WorkoutEditorView: View {
         Section {
             TextField("exercise, like bench press", text: exercise.name)
                 .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
                 .focused($typing)
+
+            // us16: names used before that match what's typed. tapping one fills it in.
+            ForEach(ExerciseSuggestions.matches(for: exercise.wrappedValue.name, in: store.workouts), id: \.self) { name in
+                Button {
+                    exercise.wrappedValue.name = name
+                } label: {
+                    Label(name, systemImage: "clock.arrow.circlepath")
+                }
+                .accessibilityHint("fills in the exercise name")
+            }
 
             ForEach(exercise.sets) { $set in
                 HStack {

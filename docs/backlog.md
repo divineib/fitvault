@@ -246,9 +246,9 @@ added after the sprint 1 self-test: the app switcher showed workout names and da
 as a lifter, i want the app to suggest exercise names i've used before so that i don't have to type them every workout.
 
 acceptance criteria:
-- [ ] typing the first letters of an exercise shows matching names from past workouts
-- [ ] tapping a suggestion fills in the name
-- [ ] suggestions come only from data on the phone
+- [x] typing the first letters of an exercise shows matching names from past workouts
+- [x] tapping a suggestion fills in the name
+- [x] suggestions come only from data on the phone
 
 added after the sprint 1 self-test: typing exercise names was the slowest part of logging a workout (finding 2), and it puts the 2-minute target for us03 at risk.
 
