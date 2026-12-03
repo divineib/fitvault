@@ -288,6 +288,7 @@ acceptance criteria:
 - [ ] the app has an icon
 - [ ] "use face id" is hidden, or explains why, when face id isn't set up on the phone
 - [ ] the lock screen checks for face id once, not every second while the countdown runs
+- [ ] autocorrect doesn't change workout and meal names while typing (found while testing us08)
 
 added after the sprint 1 self-test (findings 5 to 10). the last two items were found while testing us15 in sprint 2.
 
