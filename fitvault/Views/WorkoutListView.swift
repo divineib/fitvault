@@ -1,7 +1,8 @@
 // file: WorkoutListView.swift
 // what: workout history, newest first. tap a workout to edit it, swipe to delete (after a confirm),
 //       + to log a new one. timed exercises show their length (us19).
-// story: us03, us17, us19
+//       "templates" opens saved templates to start a workout from (us08).
+// story: us03, us08, us17, us19
 
 import SwiftUI
 
@@ -65,10 +66,22 @@ struct WorkoutListView: View {
             }
             .navigationTitle("workouts")
             .toolbar {
-                Button {
-                    editorForm = EditorSheet(form: WorkoutForm())
-                } label: {
-                    Label("new workout", systemImage: "plus")
+                ToolbarItem(placement: .topBarLeading) {
+                    // us08: start a workout from a saved template
+                    NavigationLink {
+                        TemplateListView { template in
+                            editorForm = EditorSheet(form: WorkoutForm(template: template))
+                        }
+                    } label: {
+                        Label("templates", systemImage: "list.bullet.rectangle")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        editorForm = EditorSheet(form: WorkoutForm())
+                    } label: {
+                        Label("new workout", systemImage: "plus")
+                    }
                 }
             }
             .sheet(item: $editorForm) { sheet in

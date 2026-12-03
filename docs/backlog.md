@@ -123,9 +123,9 @@ acceptance criteria:
 as a lifter, i want to save workout templates for my weekly split so that i can start a session without rebuilding it.
 
 acceptance criteria:
-- [ ] templates can be created, renamed, and deleted
-- [ ] starting from a template fills in all its exercises
-- [ ] at least 7 templates can be saved
+- [x] templates can be created, renamed, and deleted
+- [x] starting from a template fills in all its exercises
+- [x] at least 7 templates can be saved
 
 ---
 

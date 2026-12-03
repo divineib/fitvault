@@ -32,4 +32,5 @@ struct ContentView: View {
         .environmentObject(model.meals!)
         .environmentObject(model.sleep!)
         .environmentObject(model.weight!)
+        .environmentObject(model.templates!)
 }

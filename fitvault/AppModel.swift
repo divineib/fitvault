@@ -1,6 +1,6 @@
 // file: AppModel.swift
 // what: holds the open database, the app lock, and app-wide info that screens need.
-// story: us01, us02, us03, us04, us06, us09, us10
+// story: us01, us02, us03, us04, us06, us08, us09, us10
 
 import Foundation
 
@@ -19,6 +19,9 @@ final class AppModel: ObservableObject {
 
     // saved meals (nil only if the database failed to open)
     let meals: MealStore?
+
+    // workout templates (nil only if the database failed to open)
+    let templates: TemplateStore?
 
     // saved sleep entries (nil only if the database failed to open)
     let sleep: SleepStore?
@@ -42,6 +45,7 @@ final class AppModel: ObservableObject {
             goals = GoalsStore(settings: settings)
             meals = MealStore(database: db)
             sleep = SleepStore(database: db)
+            templates = TemplateStore(database: db)
             weight = WeightStore(database: db)
             startupError = nil
 
@@ -56,6 +60,7 @@ final class AppModel: ObservableObject {
             goals = nil
             meals = nil
             sleep = nil
+            templates = nil
             weight = nil
             startupError = "could not open the encrypted database: \(error)"
         }

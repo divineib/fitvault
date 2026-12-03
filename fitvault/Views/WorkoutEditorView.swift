@@ -3,17 +3,24 @@
 //       "add set" copies the last set so a full workout can be logged quickly.
 //       while typing an exercise name, names from past workouts show below it (us16).
 //       an exercise can be lifting (sets, each with an optional time) or timed (us19).
-// story: us03, us16, us17, us19
+//       "save as template" keeps the exercises to start from next time (us08).
+// story: us03, us08, us16, us17, us19
 
 import SwiftUI
 
 struct WorkoutEditorView: View {
     @EnvironmentObject var store: WorkoutStore
+    @EnvironmentObject var templates: TemplateStore
     @Environment(\.dismiss) private var dismiss
 
     @State var form: WorkoutForm
     @State private var problem: String?
     @State private var confirmingDelete = false
+
+    // us08: the "save as template" name box, and the message after saving
+    @State private var namingTemplate = false
+    @State private var templateName = ""
+    @State private var templateSaved: String?
 
     // true while the keyboard is up, so we can show a "done" button for the number pad
     @FocusState private var typing: Bool
@@ -40,6 +47,16 @@ struct WorkoutEditorView: View {
                     }
                 }
 
+                // us08: keep these exercises as a template for next time
+                Section {
+                    Button {
+                        templateName = form.name
+                        namingTemplate = true
+                    } label: {
+                        Label("save as template", systemImage: "square.and.arrow.down")
+                    }
+                }
+
                 if form.isEditing {
                     Section {
                         Button("delete workout", role: .destructive) {
@@ -61,6 +78,23 @@ struct WorkoutEditorView: View {
                     Spacer()
                     Button("done") { typing = false }
                 }
+            }
+            .alert("save as template", isPresented: $namingTemplate) {
+                TextField("name, like push day", text: $templateName)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()   // so names like "deload" aren't changed while typing
+                Button("save", action: saveTemplate)
+                Button("cancel", role: .cancel) {}
+            } message: {
+                Text("start a workout from it later in workouts > templates.")
+            }
+            .alert(
+                "template saved",
+                isPresented: Binding(get: { templateSaved != nil }, set: { if !$0 { templateSaved = nil } })
+            ) {
+                Button("ok") { templateSaved = nil }
+            } message: {
+                Text(templateSaved.map { "\"\($0)\" is in your templates." } ?? "")
             }
             .alert("can't save yet", isPresented: showingProblem) {
                 Button("ok") { problem = nil }
@@ -188,6 +222,19 @@ struct WorkoutEditorView: View {
             let workout = try form.makeWorkout()
             try store.save(workout)
             dismiss()
+        } catch let formProblem as FormProblem {
+            problem = formProblem.message
+        } catch {
+            problem = "something went wrong saving. please try again."
+        }
+    }
+
+    // us08: checks the exercises and saves them as a template
+    private func saveTemplate() {
+        do {
+            let template = try TemplateRules.makeTemplate(from: form, name: templateName)
+            try templates.save(template)
+            templateSaved = template.name
         } catch let formProblem as FormProblem {
             problem = formProblem.message
         } catch {

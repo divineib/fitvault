@@ -1,6 +1,6 @@
 // file: AppDatabase.swift
 // what: knows where the app's database file lives and creates its tables.
-// story: us01, us03, us04, us09, us10, us19
+// story: us01, us03, us04, us08, us09, us10, us19
 
 import Foundation
 
@@ -98,6 +98,15 @@ enum AppDatabase {
         try addColumnIfMissing("speed_mph", type: "REAL", to: "exercises", in: db)
         try addColumnIfMissing("incline_percent", type: "REAL", to: "exercises", in: db)
         try addColumnIfMissing("seconds", type: "INTEGER", to: "workout_sets", in: db)
+
+        // us08: workout templates. the exercises are saved as json text.
+        try db.execute("""
+            CREATE TABLE IF NOT EXISTS templates (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                exercises_json TEXT NOT NULL
+            );
+            """)
 
         // us10: body weight, always saved in lbs
         try db.execute("""

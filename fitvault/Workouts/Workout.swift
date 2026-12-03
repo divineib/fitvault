@@ -2,12 +2,13 @@
 // what: the saved workout data (a workout has exercises, an exercise has sets)
 //       and the rule for sorting history newest first.
 //       an exercise is either lifting (sets of reps and weight) or timed (cardio or stretching).
-// story: us03, us19
+// story: us03, us08, us19
 
 import Foundation
 
 // one set: how many reps and how heavy
-struct WorkoutSet: Equatable {
+// codable (us08) so a template can keep its exercises as text in the database
+struct WorkoutSet: Equatable, Codable {
     var reps: Int
     // always in pounds
     var weight: Double
@@ -16,12 +17,12 @@ struct WorkoutSet: Equatable {
 }
 
 // us19: lifting is sets of reps and weight. timed is one length of time, like a 30-minute walk.
-enum ExerciseKind: String, Equatable {
+enum ExerciseKind: String, Equatable, Codable {
     case lifting, timed
 }
 
 // one exercise, like "bench press" or "incline walk"
-struct Exercise: Equatable {
+struct Exercise: Equatable, Codable {
     var name: String
     // lifting sets in order (empty for a timed exercise)
     var sets: [WorkoutSet]
