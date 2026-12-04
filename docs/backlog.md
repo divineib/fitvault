@@ -108,9 +108,9 @@ acceptance criteria:
 as a user, i want a home dashboard showing today's numbers compared to my goals so that i can check my day at a glance.
 
 acceptance criteria:
-- [ ] calories and protein show as current / goal with a progress bar
-- [ ] shows whether a workout was logged today
-- [ ] numbers update within 1 second of a new log
+- [x] calories and protein show as current / goal with a progress bar
+- [x] shows whether a workout was logged today
+- [x] numbers update within 1 second of a new log
 
 ---
 

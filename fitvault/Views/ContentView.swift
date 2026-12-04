@@ -1,12 +1,16 @@
 // file: ContentView.swift
-// what: the main screen once unlocked: workouts, meals, body, and settings tabs.
-// story: us01, us02, us03, us04, us09, us10
+// what: the main screen once unlocked: home, workouts, meals, body, and settings tabs.
+// story: us01, us02, us03, us04, us07, us09, us10
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
         TabView {
+            // us07: today at a glance
+            HomeView()
+                .tabItem { Label("home", systemImage: "house") }
+
             WorkoutListView()
                 .tabItem { Label("workouts", systemImage: "dumbbell") }
 
