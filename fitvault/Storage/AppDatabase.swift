@@ -1,6 +1,6 @@
 // file: AppDatabase.swift
 // what: knows where the app's database file lives and creates its tables.
-// story: us01, us03, us04, us08, us09, us10, us19
+// story: us01, us03, us04, us08, us09, us10, us13, us19
 
 import Foundation
 
@@ -123,6 +123,27 @@ enum AppDatabase {
         let columns = try db.query("PRAGMA table_info(\(table));").compactMap { $0.text("name") }
         if !columns.contains(column) {
             try db.execute("ALTER TABLE \(table) ADD COLUMN \(column) \(type);")
+        }
+    }
+
+    // us13: every table the app keeps data in. sets and exercises come before workouts.
+    static let allTables = ["workout_sets", "exercises", "workouts", "meals", "sleep", "weights", "templates", "settings"]
+
+    // us13: erases every row in every table (including the pin), then vacuums the file
+    // so the freed space is rewritten too. the tables stay, empty, ready for first-time setup.
+    static func deleteAllData(in db: Database) throws {
+        try db.transaction {
+            for table in allTables {
+                try db.execute("DELETE FROM \(table);")
+            }
+        }
+        try db.execute("VACUUM;")
+    }
+
+    // us13: how many rows are left in all tables together (0 after deleting everything)
+    static func rowCount(in db: Database) throws -> Int {
+        try allTables.reduce(0) { total, table in
+            total + (try db.query("SELECT COUNT(*) AS n FROM \(table);").first?.int("n") ?? 0)
         }
     }
 }

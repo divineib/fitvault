@@ -1,7 +1,7 @@
 // file: WeightStore.swift
 // what: saves, loads, and deletes weight readings in the encrypted database,
 //       and remembers whether the user wants lbs or kg.
-// story: us10
+// story: us10, us13
 
 import Foundation
 
@@ -19,12 +19,12 @@ final class WeightStore: ObservableObject {
     init(database: Database) {
         self.database = database
         settings = SettingsStore(database: database)
-        unit = settings.string(WeightStore.unitKey).flatMap(WeightUnit.init) ?? .lbs
         reload()
     }
 
-    // reads all readings from the database
+    // reads all readings (and the unit) from the database
     func reload() {
+        unit = settings.string(WeightStore.unitKey).flatMap(WeightUnit.init) ?? .lbs
         let rows = (try? database.query("SELECT id, date, pounds FROM weights ORDER BY date DESC;")) ?? []
         entries = rows.map { row in
             WeightEntry(

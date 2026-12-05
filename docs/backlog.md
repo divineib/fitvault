@@ -197,10 +197,10 @@ acceptance criteria:
 as a user, i want to export or delete all my data so that i stay in control of it.
 
 acceptance criteria:
-- [ ] export creates a csv file for each log type
-- [ ] the app switcher cover also shows while the export share sheet is up
-- [ ] delete-all asks for the pin first, then a final confirm
-- [ ] after deleting, the database is empty and the app goes back to first-time setup
+- [x] export creates a csv file for each log type
+- [x] the app switcher cover also shows while the export share sheet is up
+- [x] delete-all asks for the pin first, then a final confirm
+- [x] after deleting, the database is empty and the app goes back to first-time setup
 
 ---
 

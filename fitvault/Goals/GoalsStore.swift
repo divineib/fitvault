@@ -1,6 +1,6 @@
 // file: GoalsStore.swift
 // what: saves and loads the daily goals in the encrypted database (in the settings table).
-// story: us06
+// story: us06, us13
 
 import Foundation
 
@@ -19,6 +19,11 @@ final class GoalsStore: ObservableObject {
 
     init(settings: SettingsStore) {
         self.settings = settings
+        reload()
+    }
+
+    // reads the goals from the database (also used after deleting all data)
+    func reload() {
         goals = DailyGoals(
             calories: settings.int(Keys.calories),
             proteinGrams: settings.int(Keys.protein),

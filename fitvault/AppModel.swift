@@ -1,6 +1,6 @@
 // file: AppModel.swift
 // what: holds the open database, the app lock, and app-wide info that screens need.
-// story: us01, us02, us03, us04, us06, us08, us09, us10
+// story: us01, us02, us03, us04, us06, us08, us09, us10, us13
 
 import Foundation
 
@@ -64,5 +64,30 @@ final class AppModel: ObservableObject {
             weight = nil
             startupError = "could not open the encrypted database: \(error)"
         }
+    }
+
+    // us13: every log, as csv files, one per log type
+    func exportFiles() -> [ExportFile] {
+        DataExport.makeFiles(
+            workouts: workouts?.workouts ?? [],
+            meals: meals?.days.flatMap(\.meals) ?? [],
+            sleep: sleep?.entries ?? [],
+            weights: weight?.entries ?? []
+        )
+    }
+
+    // us13: erases everything and goes back to first-time setup.
+    // the screen asks for the pin and a final confirm before calling this.
+    func deleteAllData() throws {
+        guard let database else { return }
+        try AppDatabase.deleteAllData(in: database)
+        workouts?.reload()
+        meals?.reload()
+        goals?.reload()
+        sleep?.reload()
+        weight?.reload()
+        templates?.reload()
+        launchCount = 0
+        lock?.resetAfterDeleteAll()
     }
 }
