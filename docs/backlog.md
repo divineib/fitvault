@@ -286,7 +286,7 @@ acceptance criteria:
 - [x] the security screen says "1 time" instead of "1 times"
 - [x] the security screen's bottom note isn't hidden by the tab bar
 - [x] the app has an icon
-- [ ] "use face id" is hidden, or explains why, when face id isn't set up on the phone
+- [x] "use face id" is hidden, or explains why, when face id isn't set up on the phone
 - [x] the lock screen checks for face id once, not every second while the countdown runs
 - [x] autocorrect doesn't change workout and meal names while typing (found while testing us08)
 
