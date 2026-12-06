@@ -2,7 +2,7 @@
 // what: the editable version of a workout used by the editor screen.
 //       numbers are kept as text while typing, then checked and turned into a real workout on save.
 //       an exercise can be lifting (sets) or timed (minutes, plus speed and incline for cardio).
-// story: us03, us19
+// story: us03, us18, us19
 
 import Foundation
 
@@ -96,7 +96,13 @@ struct WorkoutForm: Equatable {
     }
 
     // checks everything and builds the workout to save. throws a FormProblem if something is wrong.
-    func makeWorkout() throws -> Workout {
+    func makeWorkout(now: Date = Date(), calendar: Calendar = .current) throws -> Workout {
+        // us18: a workout can be today or earlier, not on a day that hasn't come yet
+        let startOfTomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
+        guard date < startOfTomorrow else {
+            throw FormProblem(message: "the workout date can't be in the future.")
+        }
+
         // skip exercise sections the user never touched
         let filledIn = exercises.filter { !$0.isUntouched }
         guard !filledIn.isEmpty else {

@@ -8,7 +8,7 @@ import Testing
 @testable import fitvault
 
 struct DashboardTests {
-    let noon = Date(timeIntervalSince1970: 1_800_000_000)
+    let noon = Date(timeIntervalSince1970: 1_780_000_000)
     let goals = DailyGoals(calories: 2200, proteinGrams: 180, sleepHours: 7.5)
 
     func meal(_ calories: Int, _ protein: Double, at date: Date) -> Meal {

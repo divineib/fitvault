@@ -1,7 +1,7 @@
 // file: WeightListView.swift
 // what: the weight log. a lbs/kg switch at the top, then every reading, newest first,
 //       with the change from the reading before it. + adds a reading, swipe to delete.
-// story: us10
+// story: us10, us18
 
 import SwiftUI
 
@@ -12,6 +12,9 @@ struct WeightListView: View {
 
     // the reading waiting for a yes or no before it's deleted (nil = no question showing)
     @State private var pendingDelete: WeightEntry?
+    // us18: the alert title is kept separately, so it doesn't go blank while the alert closes
+    @State private var deleteTitle = ""
+    @State private var problem: String?
 
     private var showingDeleteAlert: Binding<Bool> {
         Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } })
@@ -32,7 +35,10 @@ struct WeightListView: View {
                 ForEach(weight.entries) { entry in
                     WeightRow(entry: entry, change: weight.change(for: entry), unit: weight.unit)
                         .swipeActions {
-                            Button("delete") { pendingDelete = entry }
+                            Button("delete") {
+                                deleteTitle = "delete \(BodyWeightText.weight(entry.pounds, unit: weight.unit)) from \(DayName.text(for: entry.date))?"
+                                pendingDelete = entry
+                            }
                                 .tint(.red)
                         }
                 }
@@ -48,6 +54,7 @@ struct WeightListView: View {
             }
         }
         .navigationTitle("weight")
+        .problemAlert($problem)
         .toolbar {
             Button {
                 adding = true
@@ -59,12 +66,12 @@ struct WeightListView: View {
             WeightEditorView()
         }
         .alert(
-            pendingDelete.map { "delete \(BodyWeightText.weight($0.pounds, unit: weight.unit)) from \(DayName.text(for: $0.date))?" } ?? "",
+            deleteTitle,
             isPresented: showingDeleteAlert,
             presenting: pendingDelete
         ) { entry in
             Button("delete", role: .destructive) {
-                try? weight.delete(entry)
+                do { try weight.delete(entry) } catch { problem = DeleteProblem.message }
                 pendingDelete = nil
             }
             Button("cancel", role: .cancel) { pendingDelete = nil }

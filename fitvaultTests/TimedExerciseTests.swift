@@ -8,7 +8,7 @@ import Testing
 @testable import fitvault
 
 struct TimedExerciseTests {
-    let day = Date(timeIntervalSince1970: 1_800_000_000)
+    let day = Date(timeIntervalSince1970: 1_780_000_000)
 
     func walk(minutes: String = "30", speed: String = "", incline: String = "") -> ExerciseForm {
         ExerciseForm(name: "incline walk", kind: .timed, minutes: minutes, speed: speed, incline: incline)

@@ -1,7 +1,7 @@
 // file: MealListView.swift
 // what: the meals tab. meals grouped by day, newest first, with each day's totals
 //       (compared to the daily goals when they're set). + adds a meal, swipe to delete.
-// story: us04
+// story: us04, us18
 
 import SwiftUI
 
@@ -13,6 +13,9 @@ struct MealListView: View {
 
     // the meal waiting for a yes or no before it's deleted (nil = no question showing)
     @State private var pendingDelete: Meal?
+    // us18: the alert title is kept separately, so it doesn't go blank while the alert closes
+    @State private var deleteTitle = ""
+    @State private var problem: String?
 
     private var showingDeleteAlert: Binding<Bool> {
         Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } })
@@ -26,7 +29,10 @@ struct MealListView: View {
                         ForEach(day.meals) { meal in
                             MealRow(meal: meal)
                                 .swipeActions {
-                                    Button("delete") { pendingDelete = meal }
+                                    Button("delete") {
+                                        deleteTitle = "delete \"\(meal.name)\"?"
+                                        pendingDelete = meal
+                                    }
                                         .tint(.red)
                                 }
                         }
@@ -45,6 +51,7 @@ struct MealListView: View {
                 }
             }
             .navigationTitle("meals")
+            .problemAlert($problem)
             .toolbar {
                 Button {
                     addingMeal = true
@@ -56,12 +63,12 @@ struct MealListView: View {
                 MealEditorView()
             }
             .alert(
-                pendingDelete.map { "delete \"\($0.name)\"?" } ?? "",
+                deleteTitle,
                 isPresented: showingDeleteAlert,
                 presenting: pendingDelete
             ) { meal in
                 Button("delete", role: .destructive) {
-                    try? meals.delete(meal)
+                    do { try meals.delete(meal) } catch { problem = DeleteProblem.message }
                     pendingDelete = nil
                 }
                 Button("cancel", role: .cancel) { pendingDelete = nil }
@@ -109,13 +116,18 @@ struct MealRow: View {
     }
 }
 
-// "today", "yesterday", or a short date like "nov 19"
+// "today", "yesterday", a short date like "nov 19", or with the year when it's
+// not this year, like "nov 19, 2025" (us18)
 enum DayName {
     static func text(for day: Date, now: Date = Date(), calendar: Calendar = .current) -> String {
         if calendar.isDate(day, inSameDayAs: now) { return "today" }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
            calendar.isDate(day, inSameDayAs: yesterday) { return "yesterday" }
-        return day.formatted(.dateTime.month(.abbreviated).day()).lowercased()
+        var style = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        if !calendar.isDate(day, equalTo: now, toGranularity: .year) {
+            style = style.year()
+        }
+        return day.formatted(style).lowercased()
     }
 }
 

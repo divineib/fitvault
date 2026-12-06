@@ -8,7 +8,7 @@ import Testing
 @testable import fitvault
 
 struct ExerciseSuggestionTests {
-    let day = Date(timeIntervalSince1970: 1_800_000_000)
+    let day = Date(timeIntervalSince1970: 1_780_000_000)
 
     func workout(_ names: [String]) -> Workout {
         Workout(name: "workout", date: day, exercises: names.map { Exercise(name: $0, sets: [WorkoutSet(reps: 5, weight: 100)]) })

@@ -276,6 +276,7 @@
 					"$(inherited)",
 					"SQLITE_HAS_CODEC=1",
 				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = fitvault;
@@ -308,6 +309,7 @@
 					"$(inherited)",
 					"SQLITE_HAS_CODEC=1",
 				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = fitvault;

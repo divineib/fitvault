@@ -7,7 +7,7 @@ import Testing
 @testable import fitvault
 
 struct DataControlTests {
-    let day = Date(timeIntervalSince1970: 1_800_000_000)
+    let day = Date(timeIntervalSince1970: 1_780_000_000)
 
     var sampleWorkout: Workout {
         Workout(name: "legs and walk", date: day, exercises: [

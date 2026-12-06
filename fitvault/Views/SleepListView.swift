@@ -1,7 +1,7 @@
 // file: SleepListView.swift
 // what: the sleep log. one row per date, newest first, with hours (next to the sleep goal
 //       when one is set) and the 1 to 5 rating. + logs a night, swipe to delete.
-// story: us09
+// story: us09, us18
 
 import SwiftUI
 
@@ -13,6 +13,9 @@ struct SleepListView: View {
 
     // the entry waiting for a yes or no before it's deleted (nil = no question showing)
     @State private var pendingDelete: SleepEntry?
+    // us18: the alert title is kept separately, so it doesn't go blank while the alert closes
+    @State private var deleteTitle = ""
+    @State private var problem: String?
 
     private var showingDeleteAlert: Binding<Bool> {
         Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } })
@@ -23,7 +26,10 @@ struct SleepListView: View {
             ForEach(sleep.entries) { entry in
                 SleepRow(entry: entry, goal: goals.goals.sleepHours)
                     .swipeActions {
-                        Button("delete") { pendingDelete = entry }
+                        Button("delete") {
+                            deleteTitle = "delete sleep for \(SleepWords.dayName(entry))?"
+                            pendingDelete = entry
+                        }
                             .tint(.red)
                     }
             }
@@ -38,6 +44,7 @@ struct SleepListView: View {
             }
         }
         .navigationTitle("sleep")
+        .problemAlert($problem)
         .toolbar {
             Button {
                 adding = true
@@ -49,12 +56,12 @@ struct SleepListView: View {
             SleepEditorView()
         }
         .alert(
-            pendingDelete.map { "delete sleep for \(SleepWords.dayName($0))?" } ?? "",
+            deleteTitle,
             isPresented: showingDeleteAlert,
             presenting: pendingDelete
         ) { entry in
             Button("delete", role: .destructive) {
-                try? sleep.delete(entry)
+                do { try sleep.delete(entry) } catch { problem = DeleteProblem.message }
                 pendingDelete = nil
             }
             Button("cancel", role: .cancel) { pendingDelete = nil }

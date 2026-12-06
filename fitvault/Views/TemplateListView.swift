@@ -2,7 +2,7 @@
 // what: the saved workout templates. tap one to start a workout with all its exercises.
 //       swipe to rename or delete (delete asks first). templates are made in the workout
 //       editor with "save as template".
-// story: us08
+// story: us08, us18
 
 import SwiftUI
 
@@ -19,6 +19,9 @@ struct TemplateListView: View {
 
     // the template waiting for a yes or no before it's deleted
     @State private var pendingDelete: WorkoutTemplate?
+    // us18: the alert title is kept separately, so it doesn't go blank while the alert closes
+    @State private var deleteTitle = ""
+    @State private var deleteProblem: String?
 
     @State private var problem: String?
 
@@ -33,7 +36,10 @@ struct TemplateListView: View {
                 }
                 .foregroundStyle(.primary)
                 .swipeActions {
-                    Button("delete") { pendingDelete = template }
+                    Button("delete") {
+                        deleteTitle = "delete \"\(template.name)\"?"
+                        pendingDelete = template
+                    }
                         .tint(.red)
                     Button("rename") {
                         newName = template.name
@@ -53,6 +59,7 @@ struct TemplateListView: View {
             }
         }
         .navigationTitle("templates")
+        .problemAlert($deleteProblem)
         .alert("rename template", isPresented: showing($renaming)) {
             TextField("name", text: $newName)
                 .textInputAutocapitalization(.never)
@@ -61,12 +68,12 @@ struct TemplateListView: View {
             Button("cancel", role: .cancel) { renaming = nil }
         }
         .alert(
-            pendingDelete.map { "delete \"\($0.name)\"?" } ?? "",
+            deleteTitle,
             isPresented: showing($pendingDelete),
             presenting: pendingDelete
         ) { template in
             Button("delete", role: .destructive) {
-                try? templates.delete(template)
+                do { try templates.delete(template) } catch { deleteProblem = DeleteProblem.message }
                 pendingDelete = nil
             }
             Button("cancel", role: .cancel) { pendingDelete = nil }

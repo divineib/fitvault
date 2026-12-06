@@ -2,7 +2,7 @@
 // what: the app's starting point. opens the encrypted database, shows the lock,
 //       tells the lock when the app goes to the background, and hides the app
 //       behind a cover whenever it isn't active.
-// story: us01, us02, us03, us04, us06, us08, us09, us10, us15
+// story: us01, us02, us03, us04, us06, us08, us09, us10, us15, us18
 
 import SwiftUI
 
@@ -40,7 +40,13 @@ struct FitvaultApp: App {
             default: break
             }
             // us15: cover everything, including sheets and alerts, unless the app is active
-            if PrivacyRule.shouldCover(phase) { PrivacyWindow.show() } else { PrivacyWindow.hide() }
+            if PrivacyRule.shouldCover(phase) {
+                PrivacyWindow.show()
+            } else {
+                // us18: wait one moment before lifting the cover, so if the app just locked,
+                // the lock screen is drawn first and the data never flashes for a frame
+                DispatchQueue.main.async { PrivacyWindow.hide() }
+            }
         }
     }
 }

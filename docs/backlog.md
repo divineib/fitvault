@@ -280,15 +280,15 @@ added after the sprint 1 self-test: swipe-delete had no confirm or undo, and the
 as a user, i want the small rough edges from sprint 1 fixed so that the app feels finished and easy to use.
 
 acceptance criteria:
-- [ ] tapping a filled-in number in the workout editor selects the whole number
-- [ ] the workout date can't be set in the future
-- [ ] unlocking returns to the tab that was open before
-- [ ] the security screen says "1 time" instead of "1 times"
-- [ ] the security screen's bottom note isn't hidden by the tab bar
-- [ ] the app has an icon
+- [x] tapping a filled-in number in the workout editor selects the whole number
+- [x] the workout date can't be set in the future
+- [x] unlocking returns to the tab that was open before
+- [x] the security screen says "1 time" instead of "1 times"
+- [x] the security screen's bottom note isn't hidden by the tab bar
+- [x] the app has an icon
 - [ ] "use face id" is hidden, or explains why, when face id isn't set up on the phone
-- [ ] the lock screen checks for face id once, not every second while the countdown runs
-- [ ] autocorrect doesn't change workout and meal names while typing (found while testing us08)
+- [x] the lock screen checks for face id once, not every second while the countdown runs
+- [x] autocorrect doesn't change workout and meal names while typing (found while testing us08)
 
 added after the sprint 1 self-test (findings 5 to 10). the last two items were found while testing us15 in sprint 2.
 

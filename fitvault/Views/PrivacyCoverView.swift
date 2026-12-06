@@ -1,7 +1,7 @@
 // file: PrivacyCoverView.swift
 // what: a plain cover shown whenever the app isn't active, so the app switcher
 //       preview never shows workout or health data.
-// story: us15
+// story: us15, us18
 
 import SwiftUI
 
@@ -28,6 +28,8 @@ struct PrivacyCoverView: View {
                     .font(.title2.bold())
             }
         }
+        // us18: read as one item, so voiceover says only this and not each piece inside
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("fitvault is hidden")
     }
 }

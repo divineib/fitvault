@@ -22,7 +22,7 @@ struct WorkoutTests {
     func sample(_ name: String, daysAgo: Double) -> Workout {
         Workout(
             name: name,
-            date: Date(timeIntervalSince1970: 1_800_000_000 - daysAgo * 86_400),
+            date: Date(timeIntervalSince1970: 1_780_000_000 - daysAgo * 86_400),
             exercises: [Exercise(name: "squat", sets: [WorkoutSet(reps: 5, weight: 225)])]
         )
     }
@@ -136,7 +136,7 @@ struct WorkoutTests {
     @Test func formRoundTripMatchesOriginal() throws {
         let original = Workout(
             name: "legs",
-            date: Date(timeIntervalSince1970: 1_800_000_000),
+            date: Date(timeIntervalSince1970: 1_780_000_000),
             exercises: [Exercise(name: "squat", sets: [WorkoutSet(reps: 5, weight: 227.5)])]
         )
         #expect(try WorkoutForm(workout: original).makeWorkout() == original)

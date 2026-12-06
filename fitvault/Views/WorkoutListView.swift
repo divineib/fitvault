@@ -2,7 +2,7 @@
 // what: workout history, newest first. tap a workout to edit it, swipe to delete (after a confirm),
 //       + to log a new one. timed exercises show their length (us19).
 //       "templates" opens saved templates to start a workout from (us08).
-// story: us03, us08, us17, us19
+// story: us03, us08, us17, us18, us19
 
 import SwiftUI
 
@@ -14,6 +14,9 @@ struct WorkoutListView: View {
 
     // the workout waiting for a yes or no before it's deleted (nil = no question showing)
     @State private var pendingDelete: Workout?
+    // us18: the alert title is kept separately, so it doesn't go blank while the alert closes
+    @State private var deleteTitle = ""
+    @State private var problem: String?
 
     // turns "is a workout waiting?" into the yes/no the alert needs
     private var showingDeleteAlert: Binding<Bool> {
@@ -34,6 +37,7 @@ struct WorkoutListView: View {
                         // us17: ask first instead of deleting right away.
                         // no destructive role here, so the row doesn't vanish before the answer.
                         Button(DeleteConfirmation.deleteButton) {
+                            deleteTitle = DeleteConfirmation.title(for: workout)
                             pendingDelete = workout
                         }
                         .tint(.red)
@@ -41,12 +45,12 @@ struct WorkoutListView: View {
                 }
             }
             .alert(
-                pendingDelete.map(DeleteConfirmation.title) ?? "",
+                deleteTitle,
                 isPresented: showingDeleteAlert,
                 presenting: pendingDelete
             ) { workout in
                 Button(DeleteConfirmation.deleteButton, role: .destructive) {
-                    try? store.delete(workout)
+                    do { try store.delete(workout) } catch { problem = DeleteProblem.message }
                     pendingDelete = nil
                 }
                 Button(DeleteConfirmation.cancelButton, role: .cancel) {
@@ -65,6 +69,7 @@ struct WorkoutListView: View {
                 }
             }
             .navigationTitle("workouts")
+            .problemAlert($problem)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     // us08: start a workout from a saved template

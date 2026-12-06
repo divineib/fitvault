@@ -9,7 +9,7 @@ import Testing
 
 struct WeightTests {
     let day: TimeInterval = 86_400
-    let start = Date(timeIntervalSince1970: 1_800_000_000)   // a fixed time for repeatable tests
+    let start = Date(timeIntervalSince1970: 1_780_000_000)   // a fixed time in the past (may 2026) for repeatable tests
 
     func form(_ weight: String) -> WeightForm {
         var form = WeightForm()

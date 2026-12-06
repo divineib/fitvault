@@ -8,7 +8,7 @@ import Testing
 @testable import fitvault
 
 struct TemplateTests {
-    let day = Date(timeIntervalSince1970: 1_800_000_000)
+    let day = Date(timeIntervalSince1970: 1_780_000_000)
 
     var pushDay: [Exercise] {
         [

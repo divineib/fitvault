@@ -32,6 +32,9 @@ final class AppModel: ObservableObject {
     // shown on screen if the database could not be opened
     let startupError: String?
 
+    // us18: the tab that's open, kept here so unlocking goes back to the same tab
+    @Published var selectedTab: AppTab = .home
+
     // how many times the vault has been opened. proves data survives restarts.
     @Published var launchCount: Int = 0
 
@@ -88,6 +91,12 @@ final class AppModel: ObservableObject {
         weight?.reload()
         templates?.reload()
         launchCount = 0
+        selectedTab = .home
         lock?.resetAfterDeleteAll()
     }
+}
+
+// us18: the app's tabs
+enum AppTab: Hashable {
+    case home, workouts, meals, body, settings
 }

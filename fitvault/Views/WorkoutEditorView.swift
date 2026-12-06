@@ -4,7 +4,7 @@
 //       while typing an exercise name, names from past workouts show below it (us16).
 //       an exercise can be lifting (sets, each with an optional time) or timed (us19).
 //       "save as template" keeps the exercises to start from next time (us08).
-// story: us03, us08, us16, us17, us19
+// story: us03, us08, us16, us17, us18, us19
 
 import SwiftUI
 
@@ -16,6 +16,11 @@ struct WorkoutEditorView: View {
     @State var form: WorkoutForm
     @State private var problem: String?
     @State private var confirmingDelete = false
+    // us18: the delete alert's title and message, worked out once when delete is tapped
+    @State private var deleteTitle = "delete this workout?"
+    @State private var deleteMessage = ""
+    // us18: true after save is tapped, so a quick double tap can't save twice
+    @State private var saving = false
 
     // us08: the "save as template" name box, and the message after saving
     @State private var namingTemplate = false
@@ -31,8 +36,10 @@ struct WorkoutEditorView: View {
                 Section {
                     TextField("name, like push day", text: $form.name)
                         .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()   // us18: keep names as typed
                         .focused($typing)
-                    DatePicker("date", selection: $form.date, displayedComponents: .date)
+                    // us18: no future dates
+                    DatePicker("date", selection: $form.date, in: ...Date(), displayedComponents: .date)
                 }
 
                 ForEach($form.exercises) { $exercise in
@@ -60,11 +67,16 @@ struct WorkoutEditorView: View {
                 if form.isEditing {
                     Section {
                         Button("delete workout", role: .destructive) {
+                            if let savedWorkout {
+                                deleteTitle = DeleteConfirmation.title(for: savedWorkout)
+                                deleteMessage = DeleteConfirmation.message(for: savedWorkout)
+                            }
                             confirmingDelete = true
                         }
                     }
                 }
             }
+            .selectsWholeNumberOnTap()   // us18
             .navigationTitle(form.isEditing ? "edit workout" : "new workout")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -73,6 +85,7 @@ struct WorkoutEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save", action: save)
+                        .disabled(saving)
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -103,15 +116,13 @@ struct WorkoutEditorView: View {
             }
             // us17: a centered alert, so the cancel button is always visible
             .alert(
-                savedWorkout.map(DeleteConfirmation.title) ?? "delete this workout?",
+                deleteTitle,
                 isPresented: $confirmingDelete
             ) {
                 Button(DeleteConfirmation.deleteButton, role: .destructive, action: deleteWorkout)
                 Button(DeleteConfirmation.cancelButton, role: .cancel) {}
             } message: {
-                if let savedWorkout {
-                    Text(DeleteConfirmation.message(for: savedWorkout))
-                }
+                Text(deleteMessage)
             }
         }
     }
@@ -218,13 +229,16 @@ struct WorkoutEditorView: View {
     // MARK: actions
 
     private func save() {
+        guard !saving else { return }
         do {
             let workout = try form.makeWorkout()
+            saving = true
             try store.save(workout)
             dismiss()
         } catch let formProblem as FormProblem {
             problem = formProblem.message
         } catch {
+            saving = false
             problem = "something went wrong saving. please try again."
         }
     }
@@ -250,8 +264,12 @@ struct WorkoutEditorView: View {
 
     private func deleteWorkout() {
         guard let saved = savedWorkout else { return }
-        try? store.delete(saved)
-        dismiss()
+        do {
+            try store.delete(saved)
+            dismiss()
+        } catch {
+            problem = DeleteProblem.message
+        }
     }
 
     // MARK: small helpers
