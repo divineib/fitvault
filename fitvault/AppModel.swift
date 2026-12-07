@@ -39,6 +39,9 @@ final class AppModel: ObservableObject {
     @Published var launchCount: Int = 0
 
     init() {
+        // us13: remove any export files a closed app left behind
+        DataExport.cleanUpLeftovers()
+
         do {
             let db = try AppDatabase.openDefault()
             let settings = SettingsStore(database: db)

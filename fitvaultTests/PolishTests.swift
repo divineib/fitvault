@@ -74,3 +74,53 @@ struct PolishTests {
         #expect(tab == .meals)
     }
 }
+
+// review fixes before merging sprint 3
+struct ReviewFixTests {
+    let now = Date(timeIntervalSince1970: 1_780_000_000)
+
+    @Test func formulaLookingNamesExportAsText() {
+        #expect(DataExport.escape("=HYPERLINK(\"x\")") == "\"'=HYPERLINK(\"\"x\"\")\"")
+        #expect(DataExport.escape("+protein shake") == "'+protein shake")
+        #expect(DataExport.escape("-5") == "-5")          // real numbers are left alone
+        #expect(DataExport.escape("line\rbreak") == "\"line\rbreak\"")
+    }
+
+    @Test func sleepAndWeightCantBeInTheFuture() {
+        let tomorrow = now.addingTimeInterval(86_400)
+        var sleep = SleepForm()
+        sleep.date = tomorrow
+        sleep.hours = "8"
+        sleep.rating = 4
+        #expect(throws: FormProblem(message: "the date can't be in the future.")) { try sleep.makeEntry(now: now) }
+
+        var weight = WeightForm()
+        weight.date = tomorrow
+        weight.weight = "182"
+        #expect(throws: FormProblem(message: "the date can't be in the future.")) { try weight.makeEntry(unit: .lbs, now: now) }
+    }
+
+    @Test func suggestionsKeepTheUsualSpelling() {
+        let workouts = [
+            Workout(name: "a", date: now, exercises: [Exercise(name: "Bench Press", sets: [])]),
+            Workout(name: "b", date: now, exercises: [Exercise(name: "Bench Press", sets: [])]),
+            Workout(name: "c", date: now, exercises: [Exercise(name: "bench press", sets: [])]),
+        ]
+        #expect(ExerciseSuggestions.matches(for: "ben", in: workouts) == ["Bench Press"])
+    }
+
+    @Test func deleteAllStillWorksWithoutTheVacuum() throws {
+        // the vacuum is a tidy-up only, so the delete is what has to succeed
+        let db = try TestHelpers.makeDatabase()
+        try MealStore(database: db).save(Meal(name: "meal", date: now, calories: 300, proteinGrams: 20))
+        try AppDatabase.deleteAllData(in: db)
+        #expect(try AppDatabase.rowCount(in: db) == 0)
+    }
+
+    @Test func leftoverExportFoldersAreRemoved() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("export-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        DataExport.cleanUpLeftovers()
+        #expect(!FileManager.default.fileExists(atPath: folder.path))
+    }
+}

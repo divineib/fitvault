@@ -16,11 +16,14 @@ enum ExerciseSuggestions {
         guard !search.isEmpty else { return [] }
 
         // count how many times each name was used. names are compared in lowercase,
-        // so "Squat" and "squat" count as one.
+        // so "Squat" and "squat" count as one, but the spelling used most is what's shown.
         var counts: [String: Int] = [:]
+        var spellings: [String: [String: Int]] = [:]
         for workout in workouts {
             for exercise in workout.exercises {
-                counts[exercise.name.lowercased(), default: 0] += 1
+                let key = exercise.name.lowercased()
+                counts[key, default: 0] += 1
+                spellings[key, default: [:]][exercise.name, default: 0] += 1
             }
         }
 
@@ -32,6 +35,9 @@ enum ExerciseSuggestions {
             if counts[a] != counts[b] { return counts[a]! > counts[b]! }
             return a < b
         }
-        return Array(sorted.prefix(limit))
+        return sorted.prefix(limit).map { key in
+            let options = spellings[key] ?? [:]
+            return options.max { a, b in a.value != b.value ? a.value < b.value : a.key > b.key }?.key ?? key
+        }
     }
 }

@@ -89,7 +89,7 @@ struct DeleteAllView: View {
         do {
             try model.deleteAllData()
         } catch {
-            problem = "something went wrong. nothing more was deleted. please try again."
+            problem = "something went wrong, so nothing was deleted. please try again."
         }
     }
 }

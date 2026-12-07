@@ -21,4 +21,9 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+
+    // also delete the files if the sheet is taken away without finishing (like when the app locks)
+    static func dismantleUIViewController(_ controller: UIActivityViewController, coordinator: ()) {
+        controller.completionWithItemsHandler?(nil, false, nil, nil)
+    }
 }

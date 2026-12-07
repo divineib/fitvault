@@ -40,8 +40,12 @@ struct SleepForm: Equatable {
     var rating: Int?
 
     // checks every box and builds the entry. throws a FormProblem if something is wrong.
-    func makeEntry(calendar: Calendar = .current) throws -> SleepEntry {
-        SleepEntry(
+    func makeEntry(now: Date = Date(), calendar: Calendar = .current) throws -> SleepEntry {
+        // no nights that haven't happened yet (the date picker stops this too)
+        guard calendar.startOfDay(for: date) <= calendar.startOfDay(for: now) else {
+            throw FormProblem(message: "the date can't be in the future.")
+        }
+        return SleepEntry(
             day: DayKey.text(for: date, calendar: calendar),
             hours: try checkedHours(),
             rating: try checkedRating()

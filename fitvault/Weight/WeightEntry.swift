@@ -48,7 +48,11 @@ struct WeightForm: Equatable {
     var weight = ""
 
     // checks the box and builds the reading (in lbs). throws a FormProblem if something is wrong.
-    func makeEntry(unit: WeightUnit) throws -> WeightEntry {
+    func makeEntry(unit: WeightUnit, now: Date = Date(), calendar: Calendar = .current) throws -> WeightEntry {
+        // no days that haven't happened yet (the date picker stops this too)
+        guard calendar.startOfDay(for: date) <= calendar.startOfDay(for: now) else {
+            throw FormProblem(message: "the date can't be in the future.")
+        }
         let trimmed = weight.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
         if trimmed.isEmpty {
             throw FormProblem(message: "enter your weight.")

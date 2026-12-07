@@ -11,8 +11,11 @@ struct HomeView: View {
     @EnvironmentObject var goals: GoalsStore
     @EnvironmentObject var workouts: WorkoutStore
 
+    // the day being shown. it moves to the new day at midnight, and when the tab opens.
+    @State private var today = Date()
+
     private var summary: DashboardSummary {
-        DashboardSummary.make(totals: meals.totals(), goals: goals.goals, workouts: workouts.workouts)
+        DashboardSummary.make(totals: meals.totals(on: today), goals: goals.goals, workouts: workouts.workouts, day: today)
     }
 
     var body: some View {
@@ -22,7 +25,7 @@ struct HomeView: View {
                     ProgressRow(title: "calories", progress: summary.calories, systemImage: "flame")
                     ProgressRow(title: "protein", progress: summary.protein, systemImage: "fork.knife")
                 } header: {
-                    Text("today, \(Date().formatted(.dateTime.month(.abbreviated).day()).lowercased())")
+                    Text("today, \(today.formatted(.dateTime.month(.abbreviated).day()).lowercased())")
                 } footer: {
                     if goals.goals.calories == nil || goals.goals.proteinGrams == nil {
                         Text("set daily goals in settings to see how close you are.")
@@ -39,6 +42,11 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("home")
+            .onAppear { today = Date() }
+            // ios sends this at midnight (and when the time zone or clock changes)
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                today = Date()
+            }
         }
     }
 }

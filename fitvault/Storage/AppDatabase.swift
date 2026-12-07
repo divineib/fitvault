@@ -131,13 +131,15 @@ enum AppDatabase {
 
     // us13: erases every row in every table (including the pin), then vacuums the file
     // so the freed space is rewritten too. the tables stay, empty, ready for first-time setup.
+    // if this throws, the delete was rolled back and nothing was erased. the vacuum is only a
+    // tidy-up after the delete is saved, so a failed vacuum doesn't count as a failed delete.
     static func deleteAllData(in db: Database) throws {
         try db.transaction {
             for table in allTables {
                 try db.execute("DELETE FROM \(table);")
             }
         }
-        try db.execute("VACUUM;")
+        try? db.execute("VACUUM;")
     }
 
     // us13: how many rows are left in all tables together (0 after deleting everything)

@@ -90,15 +90,31 @@ enum DataExport {
 
     // MARK: csv helpers
 
-    // rows joined with commas and new lines. a value with a comma, quote, or new line
+    // rows joined with commas and new lines. a value with a comma, quote, or line break
     // goes in quotes, with any quote inside doubled, so spreadsheets read it right.
+    // a name starting with = + - or @ gets a ' in front, so a spreadsheet shows it as text
+    // instead of running it as a formula. numbers are never changed.
     static func csv(_ rows: [[String]]) -> String {
         rows.map { row in row.map(escape).joined(separator: ",") }.joined(separator: "\n") + "\n"
     }
 
     static func escape(_ value: String) -> String {
-        guard value.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" }) else { return value }
-        return "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+        var text = value
+        if let first = text.first, "=+-@".contains(first), Double(text) == nil {
+            text = "'" + text
+        }
+        guard text.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else { return text }
+        return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+    }
+
+    // removes any export folders left behind (for example if the app closed while the
+    // share sheet was open). run when the app starts.
+    static func cleanUpLeftovers() {
+        let temp = FileManager.default.temporaryDirectory
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: temp.path)) ?? []
+        for name in names where name.hasPrefix("export-") {
+            try? FileManager.default.removeItem(at: temp.appendingPathComponent(name))
+        }
     }
 
     private static func number(_ value: Double) -> String {

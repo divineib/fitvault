@@ -45,7 +45,11 @@ struct FitvaultApp: App {
             } else {
                 // us18: wait one moment before lifting the cover, so if the app just locked,
                 // the lock screen is drawn first and the data never flashes for a frame
-                DispatchQueue.main.async { PrivacyWindow.hide() }
+                // if the app went inactive again in that moment (face id prompt, app switcher),
+                // keep the cover up
+                DispatchQueue.main.async {
+                    if UIApplication.shared.applicationState == .active { PrivacyWindow.hide() }
+                }
             }
         }
     }
