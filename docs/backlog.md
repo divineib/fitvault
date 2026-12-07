@@ -108,9 +108,9 @@ acceptance criteria:
 as a user, i want a home dashboard showing today's numbers compared to my goals so that i can check my day at a glance.
 
 acceptance criteria:
-- [ ] calories and protein show as current / goal with a progress bar
-- [ ] shows whether a workout was logged today
-- [ ] numbers update within 1 second of a new log
+- [x] calories and protein show as current / goal with a progress bar
+- [x] shows whether a workout was logged today
+- [x] numbers update within 1 second of a new log
 
 ---
 
@@ -123,9 +123,9 @@ acceptance criteria:
 as a lifter, i want to save workout templates for my weekly split so that i can start a session without rebuilding it.
 
 acceptance criteria:
-- [ ] templates can be created, renamed, and deleted
-- [ ] starting from a template fills in all its exercises
-- [ ] at least 7 templates can be saved
+- [x] templates can be created, renamed, and deleted
+- [x] starting from a template fills in all its exercises
+- [x] at least 7 templates can be saved
 
 ---
 
@@ -138,8 +138,8 @@ acceptance criteria:
 as a user, i want to log my sleep and rate how well i slept so that i can see how sleep affects my training.
 
 acceptance criteria:
-- [ ] saves hours (0 to 24) and a rating from 1 to 5
-- [ ] only one sleep entry per date. adding a second asks to replace the first
+- [x] saves hours (0 to 24) and a rating from 1 to 5
+- [x] only one sleep entry per date. adding a second asks to replace the first
 
 ---
 
@@ -152,9 +152,9 @@ acceptance criteria:
 as a user, i want to log my body weight so that i can see if i'm moving toward my goal.
 
 acceptance criteria:
-- [ ] saves weight with a date
-- [ ] switching between lbs and kg converts all values correctly
-- [ ] shows the change from the last entry
+- [x] saves weight with a date
+- [x] switching between lbs and kg converts all values correctly
+- [x] shows the change from the last entry
 
 ---
 
@@ -197,10 +197,10 @@ acceptance criteria:
 as a user, i want to export or delete all my data so that i stay in control of it.
 
 acceptance criteria:
-- [ ] export creates a csv file for each log type
-- [ ] the app switcher cover also shows while the export share sheet is up
-- [ ] delete-all asks for the pin first, then a final confirm
-- [ ] after deleting, the database is empty and the app goes back to first-time setup
+- [x] export creates a csv file for each log type
+- [x] the app switcher cover also shows while the export share sheet is up
+- [x] delete-all asks for the pin first, then a final confirm
+- [x] after deleting, the database is empty and the app goes back to first-time setup
 
 ---
 
@@ -246,9 +246,9 @@ added after the sprint 1 self-test: the app switcher showed workout names and da
 as a lifter, i want the app to suggest exercise names i've used before so that i don't have to type them every workout.
 
 acceptance criteria:
-- [ ] typing the first letters of an exercise shows matching names from past workouts
-- [ ] tapping a suggestion fills in the name
-- [ ] suggestions come only from data on the phone
+- [x] typing the first letters of an exercise shows matching names from past workouts
+- [x] tapping a suggestion fills in the name
+- [x] suggestions come only from data on the phone
 
 added after the sprint 1 self-test: typing exercise names was the slowest part of logging a workout (finding 2), and it puts the 2-minute target for us03 at risk.
 
@@ -280,14 +280,15 @@ added after the sprint 1 self-test: swipe-delete had no confirm or undo, and the
 as a user, i want the small rough edges from sprint 1 fixed so that the app feels finished and easy to use.
 
 acceptance criteria:
-- [ ] tapping a filled-in number in the workout editor selects the whole number
-- [ ] the workout date can't be set in the future
-- [ ] unlocking returns to the tab that was open before
-- [ ] the security screen says "1 time" instead of "1 times"
-- [ ] the security screen's bottom note isn't hidden by the tab bar
-- [ ] the app has an icon
-- [ ] "use face id" is hidden, or explains why, when face id isn't set up on the phone
-- [ ] the lock screen checks for face id once, not every second while the countdown runs
+- [x] tapping a filled-in number in the workout editor selects the whole number
+- [x] the workout date can't be set in the future
+- [x] unlocking returns to the tab that was open before
+- [x] the security screen says "1 time" instead of "1 times"
+- [x] the security screen's bottom note isn't hidden by the tab bar
+- [x] the app has an icon
+- [x] "use face id" is hidden, or explains why, when face id isn't set up on the phone
+- [x] the lock screen checks for face id once, not every second while the countdown runs
+- [x] autocorrect doesn't change workout and meal names while typing (found while testing us08)
 
 added after the sprint 1 self-test (findings 5 to 10). the last two items were found while testing us15 in sprint 2.
 
@@ -302,9 +303,9 @@ added after the sprint 1 self-test (findings 5 to 10). the last two items were f
 as a user, i want to log cardio and stretching by time, and how long my lifting sets take, so that my whole workout fits in one log.
 
 acceptance criteria:
-- [ ] an exercise can be logged by time (for example a 30-minute incline walk) instead of reps and weight
-- [ ] cardio like an incline walk can also save speed and incline
-- [ ] a lifting set can optionally save how long it took, as minutes and seconds (for example 2:39 for a squat set or 1:37 for a dumbbell set)
-- [ ] timed exercises show in history next to lifting exercises in the same workout
+- [x] an exercise can be logged by time (for example a 30-minute incline walk) instead of reps and weight
+- [x] cardio like an incline walk can also save speed and incline
+- [x] a lifting set can optionally save how long it took, as minutes and seconds (for example 2:39 for a squat set or 1:37 for a dumbbell set)
+- [x] timed exercises show in history next to lifting exercises in the same workout
 
 added after the sprint 1 self-test: a real routine with stretching and an incline walk could only be logged as "1 rep" (finding 11).

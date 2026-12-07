@@ -1,6 +1,6 @@
 // file: SecurityView.swift
 // what: shows the security checks passing, plus proof that data survives restarts.
-// story: us01, us02
+// story: us01, us02, us18
 
 import SwiftUI
 
@@ -26,7 +26,7 @@ struct SecurityView: View {
                 LabeledContent("encryption", value: "sqlcipher \(model.database?.cipherVersion() ?? "?")")
                 LabeledContent("key size", value: "256-bit, random")
                 LabeledContent("pin hashing", value: "pbkdf2-sha256, \(PinHasher.defaultIterations / 1000)k rounds")
-                LabeledContent("vault opened", value: "\(model.launchCount) times")
+                LabeledContent("vault opened", value: CountText.times(model.launchCount))
             }
 
             Section {
@@ -35,11 +35,20 @@ struct SecurityView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        // us18: extra room at the bottom so the tab bar doesn't cover the last note
+        .contentMargins(.bottom, 80, for: .scrollContent)
         .navigationTitle("security")
         .onAppear {
             if let database = model.database {
                 checks = SecurityChecks.run(database: database, lock: lock)
             }
         }
+    }
+}
+
+// us18: "1 time", "2 times"
+enum CountText {
+    static func times(_ count: Int) -> String {
+        count == 1 ? "1 time" : "\(count) times"
     }
 }

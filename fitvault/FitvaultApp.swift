@@ -2,7 +2,7 @@
 // what: the app's starting point. opens the encrypted database, shows the lock,
 //       tells the lock when the app goes to the background, and hides the app
 //       behind a cover whenever it isn't active.
-// story: us01, us02, us03, us04, us06, us15
+// story: us01, us02, us03, us04, us06, us08, us09, us10, us15, us18
 
 import SwiftUI
 
@@ -17,13 +17,16 @@ struct FitvaultApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                if let lock = model.lock, let workouts = model.workouts, let goals = model.goals, let meals = model.meals {
+                if let lock = model.lock, let workouts = model.workouts, let goals = model.goals, let meals = model.meals, let sleep = model.sleep, let weight = model.weight, let templates = model.templates {
                     RootView()
                         .environmentObject(model)
                         .environmentObject(lock)
                         .environmentObject(workouts)
                         .environmentObject(goals)
                         .environmentObject(meals)
+                        .environmentObject(sleep)
+                        .environmentObject(weight)
+                        .environmentObject(templates)
                 } else {
                     // the database could not be opened, so we stop here
                     StartupErrorView(message: model.startupError ?? "unknown error")
@@ -37,7 +40,17 @@ struct FitvaultApp: App {
             default: break
             }
             // us15: cover everything, including sheets and alerts, unless the app is active
-            if PrivacyRule.shouldCover(phase) { PrivacyWindow.show() } else { PrivacyWindow.hide() }
+            if PrivacyRule.shouldCover(phase) {
+                PrivacyWindow.show()
+            } else {
+                // us18: wait one moment before lifting the cover, so if the app just locked,
+                // the lock screen is drawn first and the data never flashes for a frame
+                // if the app went inactive again in that moment (face id prompt, app switcher),
+                // keep the cover up
+                DispatchQueue.main.async {
+                    if UIApplication.shared.applicationState == .active { PrivacyWindow.hide() }
+                }
+            }
         }
     }
 }

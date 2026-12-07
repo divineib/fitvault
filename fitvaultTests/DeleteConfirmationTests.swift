@@ -11,7 +11,7 @@ struct DeleteConfirmationTests {
     func workout(exercises: Int, setsEach: Int) -> Workout {
         Workout(
             name: "sample leg day",
-            date: Date(timeIntervalSince1970: 1_800_000_000),
+            date: Date(timeIntervalSince1970: 1_780_000_000),
             exercises: (0..<exercises).map { n in
                 Exercise(name: "exercise \(n)", sets: Array(repeating: WorkoutSet(reps: 5, weight: 100), count: setsEach))
             }

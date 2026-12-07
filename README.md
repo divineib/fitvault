@@ -18,8 +18,15 @@ a private health tracker for iphone. log workouts, meals, sleep, and body weight
 - meal log: log meals with calories and protein (carbs and fat optional). meals are grouped by day with daily totals.
 - food search: search the usda food database, pick a serving, and the meal form fills itself in. if you're offline, you can still type the numbers in.
 - daily goals for calories, protein, and sleep, shown next to each day's totals
-- the app switcher shows a plain cover instead of your data
-- deleting a workout asks first
+- the app switcher shows a plain cover instead of your data, even over open sheets
+- deleting anything asks first
+- home tab: today's calories and protein next to the goals with progress bars, and whether a workout was logged today
+- timed exercises like an incline walk (minutes, speed, incline) or stretching, next to lifting in the same workout, and an optional time for each lifting set
+- exercise name suggestions from your past workouts
+- workout templates: save a workout as a template, start a new workout from it, rename or delete templates
+- sleep log: hours and a 1 to 5 rating, one entry per date
+- body weight log in lbs or kg, with the change from the last entry
+- export all data as csv files (workouts, meals, sleep, weight), or delete all data after entering your pin
 
 ## build and run
 

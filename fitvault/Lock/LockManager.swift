@@ -1,7 +1,7 @@
 // file: LockManager.swift
 // what: decides if the app is locked. creates the pin, checks pins, counts wrong tries,
 //       and locks again after 2 minutes in the background. saves its state in the encrypted database.
-// story: us02
+// story: us02, us13
 
 import Foundation
 
@@ -95,6 +95,15 @@ final class LockManager: ObservableObject {
     // locks right away (used by the "lock now" button)
     func lock() {
         isUnlocked = false
+    }
+
+    // us13: after all data is deleted there's no pin anymore, so go back to first-time setup
+    func resetAfterDeleteAll() {
+        hasPin = false
+        isUnlocked = false
+        biometricsEnabled = false
+        lockout = LockoutState()
+        backgroundedAt = nil
     }
 
     // MARK: background timer

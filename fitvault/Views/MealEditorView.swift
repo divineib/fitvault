@@ -1,7 +1,7 @@
 // file: MealEditorView.swift
 // what: the screen for adding a meal. calories and protein are required, carbs and fat are optional.
 //       "search food" can fill the numbers in from the usda food database (us05).
-// story: us04, us05
+// story: us04, us05, us18
 
 import SwiftUI
 
@@ -12,6 +12,8 @@ struct MealEditorView: View {
     @State private var form = MealForm()
     @State private var problem: String?
     @State private var searchingFood = false
+    // us18: true after save is tapped, so a quick double tap can't save the meal twice
+    @State private var saving = false
 
     // true while the keyboard is up, so we can show a "done" button for the number pad
     @FocusState private var typing: Bool
@@ -32,6 +34,7 @@ struct MealEditorView: View {
                 Section {
                     TextField("name, like chicken and rice", text: $form.name)
                         .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()   // us18: keep names as typed
                         .focused($typing)
                 }
 
@@ -45,6 +48,7 @@ struct MealEditorView: View {
                     numberRow("fat", text: $form.fat, unit: "g", keyboard: .decimalPad)
                 }
             }
+            .selectsWholeNumberOnTap()   // us18
             .navigationTitle("add meal")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -53,6 +57,7 @@ struct MealEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("save", action: save)
+                        .disabled(saving)
                 }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -89,12 +94,16 @@ struct MealEditorView: View {
     }
 
     private func save() {
+        guard !saving else { return }
         do {
-            try meals.save(try form.makeMeal())
+            let meal = try form.makeMeal()
+            saving = true
+            try meals.save(meal)
             dismiss()
         } catch let formProblem as FormProblem {
             problem = formProblem.message
         } catch {
+            saving = false
             problem = "something went wrong saving. please try again."
         }
     }
