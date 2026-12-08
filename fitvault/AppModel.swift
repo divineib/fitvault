@@ -1,6 +1,6 @@
 // file: AppModel.swift
 // what: holds the open database, the app lock, and app-wide info that screens need.
-// story: us01, us02, us03, us04, us06, us08, us09, us10, us13
+// story: us01, us02, us03, us04, us06, us08, us09, us10, us11, us13
 
 import Foundation
 
@@ -54,6 +54,13 @@ final class AppModel: ObservableObject {
             templates = TemplateStore(database: db)
             weight = WeightStore(database: db)
             startupError = nil
+
+            #if DEBUG
+            // us11: made-up history for testing the charts, only when asked for
+            if CommandLine.arguments.contains("-sample-history"), let meals, let sleep, let weight {
+                SampleHistory.add(to: meals, sleep: sleep, weight: weight)
+            }
+            #endif
 
             // count this launch and save it in the encrypted database
             let count = (settings.int("launch_count") ?? 0) + 1

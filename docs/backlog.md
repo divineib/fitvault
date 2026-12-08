@@ -167,9 +167,9 @@ acceptance criteria:
 as a user, i want charts of my calories, protein, sleep, and weight so that i can see trends over time.
 
 acceptance criteria:
-- [ ] charts can show the last 7 days or the last 30 days
-- [ ] days with no data show as gaps, not zeros
-- [ ] charts load in under 2 seconds with 90 days of data
+- [x] charts can show the last 7 days or the last 30 days
+- [x] days with no data show as gaps, not zeros
+- [x] charts load in under 2 seconds with 90 days of data
 
 ---
 

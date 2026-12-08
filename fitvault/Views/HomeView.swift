@@ -2,7 +2,7 @@
 // what: the home tab. today's calories and protein next to the daily goals with progress
 //       bars, and whether a workout was logged today. it reads the same stores the other
 //       tabs save to, so it changes as soon as something new is logged.
-// story: us07
+// story: us07, us11
 
 import SwiftUI
 
@@ -29,6 +29,15 @@ struct HomeView: View {
                 } footer: {
                     if goals.goals.calories == nil || goals.goals.proteinGrams == nil {
                         Text("set daily goals in settings to see how close you are.")
+                    }
+                }
+
+                // us11: trends over the last 7 or 30 days
+                Section("trends") {
+                    NavigationLink {
+                        ChartsView()
+                    } label: {
+                        Label("progress charts", systemImage: "chart.xyaxis.line")
                     }
                 }
 
