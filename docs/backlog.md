@@ -182,9 +182,9 @@ acceptance criteria:
 as a user, i want personalized insights from my logs so that i know what to change.
 
 acceptance criteria:
-- [ ] at least 4 insight rules work, and they run on the phone
-- [ ] insights only appear once there are 7 or more days of data
-- [ ] every insight is worded as a suggestion, not medical advice
+- [x] at least 4 insight rules work, and they run on the phone
+- [x] insights only appear once there are 7 or more days of data
+- [x] every insight is worded as a suggestion, not medical advice
 
 ---
 

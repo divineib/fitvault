@@ -2,7 +2,8 @@
 // what: the home tab. today's calories and protein next to the daily goals with progress
 //       bars, and whether a workout was logged today. it reads the same stores the other
 //       tabs save to, so it changes as soon as something new is logged.
-// story: us07, us11
+//       insights (us12) show once there are 7 days of logs.
+// story: us07, us11, us12
 
 import SwiftUI
 
@@ -10,12 +11,20 @@ struct HomeView: View {
     @EnvironmentObject var meals: MealStore
     @EnvironmentObject var goals: GoalsStore
     @EnvironmentObject var workouts: WorkoutStore
+    @EnvironmentObject var sleep: SleepStore
+    @EnvironmentObject var weight: WeightStore
 
     // the day being shown. it moves to the new day at midnight, and when the tab opens.
     @State private var today = Date()
 
     private var summary: DashboardSummary {
         DashboardSummary.make(totals: meals.totals(on: today), goals: goals.goals, workouts: workouts.workouts, day: today)
+    }
+
+    // us12: everything the insight rules look at
+    private var insightLogs: InsightLogs {
+        InsightLogs(meals: meals.days.flatMap(\.meals), sleep: sleep.entries, weights: weight.entries,
+                    workouts: workouts.workouts, goals: goals.goals, unit: weight.unit)
     }
 
     var body: some View {
@@ -49,6 +58,9 @@ struct HomeView: View {
                             .foregroundStyle(summary.workoutLogged ? .green : .secondary)
                     }
                 }
+
+                // us12: last, because it can be long
+                InsightsSection(logs: insightLogs, today: today)
             }
             .navigationTitle("home")
             .onAppear { today = Date() }
@@ -88,5 +100,39 @@ struct ProgressRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+// us12: the insights list, or how many more days of logs are needed
+struct InsightsSection: View {
+    let logs: InsightLogs
+    let today: Date
+
+    var body: some View {
+        let days = Insights.daysLogged(logs, today: today)
+        let insights = Insights.make(logs, today: today)
+
+        Section {
+            if days < Insights.daysNeeded {
+                Label("log \(Insights.daysNeeded) days to see insights. \(days) of \(Insights.daysNeeded) so far.", systemImage: "lightbulb")
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(insights) { insight in
+                    Label {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(insight.title).font(.headline)
+                            Text(insight.detail).font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: insight.systemImage)
+                    }
+                    .padding(.vertical, 2)
+                }
+            }
+        } header: {
+            Text("insights")
+        } footer: {
+            Text(Insights.disclaimer)
+        }
     }
 }
