@@ -1,7 +1,7 @@
 // file: SettingsView.swift
-// what: the settings tab (daily goals, security screen, face id switch, lock now,
+// what: the settings tab (daily goals, reminders, security screen, face id switch, lock now,
 //       and export or delete all data).
-// story: us01, us02, us06, us13
+// story: us01, us02, us06, us13, us14
 
 import SwiftUI
 
@@ -27,11 +27,15 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("goals") {
+                Section("goals and reminders") {
                     NavigationLink {
                         GoalsView()
                     } label: {
                         LabeledContent("daily goals", value: GoalsSummary.text(for: goals.goals))
+                    }
+                    // us14: reminders to log meals and sleep
+                    NavigationLink("reminders") {
+                        RemindersView()
                     }
                 }
 

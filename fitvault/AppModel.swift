@@ -1,6 +1,6 @@
 // file: AppModel.swift
 // what: holds the open database, the app lock, and app-wide info that screens need.
-// story: us01, us02, us03, us04, us06, us08, us09, us10, us11, us13
+// story: us01, us02, us03, us04, us06, us08, us09, us10, us11, us13, us14
 
 import Foundation
 
@@ -29,6 +29,9 @@ final class AppModel: ObservableObject {
     // saved body weights (nil only if the database failed to open)
     let weight: WeightStore?
 
+    // daily reminders (nil only if the database failed to open)
+    let reminders: ReminderStore?
+
     // shown on screen if the database could not be opened
     let startupError: String?
 
@@ -53,6 +56,7 @@ final class AppModel: ObservableObject {
             sleep = SleepStore(database: db)
             templates = TemplateStore(database: db)
             weight = WeightStore(database: db)
+            reminders = ReminderStore(settings: settings)
             startupError = nil
 
             #if DEBUG
@@ -75,6 +79,7 @@ final class AppModel: ObservableObject {
             sleep = nil
             templates = nil
             weight = nil
+            reminders = nil
             startupError = "could not open the encrypted database: \(error)"
         }
     }
@@ -100,6 +105,7 @@ final class AppModel: ObservableObject {
         sleep?.reload()
         weight?.reload()
         templates?.reload()
+        reminders?.reload()
         launchCount = 0
         selectedTab = .home
         lock?.resetAfterDeleteAll()

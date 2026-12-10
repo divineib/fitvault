@@ -213,9 +213,9 @@ acceptance criteria:
 as a user, i want reminders to log my meals and sleep so that i don't forget.
 
 acceptance criteria:
-- [ ] each reminder can be turned on or off and given a time
-- [ ] notifications never show health numbers on the lock screen
-- [ ] reminders still work after the phone restarts
+- [x] each reminder can be turned on or off and given a time
+- [x] notifications never show health numbers on the lock screen
+- [x] reminders still work after the phone restarts
 
 ---
 
