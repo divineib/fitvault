@@ -58,7 +58,10 @@ enum Insights {
     // the last 14 days, as starts of days, oldest first
     static func recentDays(today: Date, calendar: Calendar) -> [Date] {
         let last = calendar.startOfDay(for: today)
-        return (0..<window).reversed().compactMap { calendar.date(byAdding: .day, value: -$0, to: last) }
+        return (0..<window).reversed().compactMap { back in
+            // startOfDay again, for days when the clocks change at midnight
+            calendar.date(byAdding: .day, value: -back, to: last).map { calendar.startOfDay(for: $0) }
+        }
     }
 
     // MARK: the rules
@@ -140,9 +143,13 @@ enum Insights {
         )
     }
 
-    // 6. weight changed by 1 lb or more across the window
+    // 6. weight changed by 1 lb or more, over at least 3 days
     static func weightTrend(_ f: Facts) -> Insight? {
         guard let first = f.weights.first, let last = f.weights.last, f.weights.count >= 2 else { return nil }
+        // readings close together are mostly normal ups and downs
+        let start = f.calendar.startOfDay(for: first.date)
+        let end = f.calendar.startOfDay(for: last.date)
+        guard let days = f.calendar.dateComponents([.day], from: start, to: end).day, days >= 3 else { return nil }
         let change = last.pounds - first.pounds
         guard abs(change) >= 1 else { return nil }
         let amount = BodyWeightText.weight(abs(change), unit: f.logs.unit)
@@ -176,14 +183,15 @@ struct Facts {
     let today: Date
     let calendar: Calendar
 
-    // meals grouped by day
+    // meals grouped by day. today is left out, because it isn't over yet.
     let mealDays: [Date: DailyTotals]
     // sleep by the date it belongs to
     let sleepDays: [Date: SleepEntry]
-    // weights in the window, oldest first
+    // the last weight of each day in the window, oldest first
     let weights: [WeightEntry]
-    // days a workout was logged
+    // every day a workout was logged, and how many of them are in the window
     let trainingDates: Set<Date>
+    let trainingDayCount: Int
 
     init(_ logs: InsightLogs, today: Date, calendar: Calendar) {
         self.logs = logs
@@ -194,7 +202,7 @@ struct Facts {
         var meals: [Date: [Meal]] = [:]
         for meal in logs.meals {
             let day = calendar.startOfDay(for: meal.date)
-            if recent.contains(day) { meals[day, default: []].append(meal) }
+            if recent.contains(day), day != calendar.startOfDay(for: today) { meals[day, default: []].append(meal) }
         }
         mealDays = meals.mapValues(DailyTotals.init)
 
@@ -204,17 +212,21 @@ struct Facts {
         }
         sleepDays = sleep
 
-        weights = logs.weights
-            .filter { recent.contains(calendar.startOfDay(for: $0.date)) }
-            .sorted { $0.date < $1.date }
+        var lastWeights: [Date: WeightEntry] = [:]
+        for entry in logs.weights.sorted(by: { $0.date < $1.date }) {
+            let day = calendar.startOfDay(for: entry.date)
+            if recent.contains(day) { lastWeights[day] = entry }
+        }
+        weights = lastWeights.values.sorted { $0.date < $1.date }
 
-        trainingDates = Set(logs.workouts.map { calendar.startOfDay(for: $0.date) }.filter { recent.contains($0) })
+        // all of them, because the oldest night needs the day before the window too
+        trainingDates = Set(logs.workouts.map { calendar.startOfDay(for: $0.date) })
+        trainingDayCount = trainingDates.intersection(recent).count
     }
 
     var averageProtein: Double? { Insights.mean(mealDays.values.map(\.proteinGrams)) }
     var averageCalories: Double? { Insights.mean(mealDays.values.map { Double($0.calories) }) }
     var averageSleep: Double? { Insights.mean(sleepDays.values.map(\.hours)) }
-    var trainingDayCount: Int { trainingDates.count }
 
     // a night counts as "after training" when a workout was logged the day before
     var ratingsAfterTraining: [Double] { ratings { trainingDates.contains($0) } }
@@ -222,7 +234,8 @@ struct Facts {
 
     private func ratings(_ keep: (Date) -> Bool) -> [Double] {
         sleepDays.compactMap { night, entry in
-            guard let dayBefore = calendar.date(byAdding: .day, value: -1, to: night), keep(dayBefore) else { return nil }
+            guard let dayBefore = calendar.date(byAdding: .day, value: -1, to: night),
+                  keep(calendar.startOfDay(for: dayBefore)) else { return nil }
             return Double(entry.rating)
         }
     }

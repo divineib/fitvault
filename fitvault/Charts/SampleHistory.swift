@@ -46,6 +46,8 @@ enum SampleHistory {
 
     // saves the made-up history into the app's stores
     static func add(to meals: MealStore, sleep: SleepStore, weight: WeightStore) {
+        // already added on an earlier launch, so don't double everything
+        guard meals.days.count < 30 else { return }
         let logs = make()
         for meal in logs.meals { try? meals.save(meal) }
         for entry in logs.sleep { try? sleep.save(entry) }

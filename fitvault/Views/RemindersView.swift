@@ -6,7 +6,6 @@ import SwiftUI
 
 struct RemindersView: View {
     @EnvironmentObject var reminders: ReminderStore
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         List {
@@ -40,9 +39,5 @@ struct RemindersView: View {
         .navigationTitle("reminders")
         .problemAlert($reminders.problem)
         .onAppear { reminders.refreshPermission() }
-        // check again after coming back from the iphone's settings app
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { reminders.refreshPermission() }
-        }
     }
 }

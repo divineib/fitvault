@@ -125,6 +125,43 @@ struct InsightTests {
         #expect(!ids(logs).contains("weight"))
     }
 
+    @Test func twoWeightsCloseTogetherAreNotATrend() {
+        var logs = InsightLogs(meals: meals(days: 8, calories: 2000, protein: 150),
+                               weights: [WeightEntry(date: today.addingTimeInterval(-8 * 3600), pounds: 180), WeightEntry(date: today, pounds: 182)], goals: goals)
+        #expect(!ids(logs).contains("weight"))
+        logs.weights[0].date = day(2)
+        #expect(!ids(logs).contains("weight"))
+        logs.weights[0].date = day(3)
+        #expect(ids(logs).contains("weight"))
+    }
+
+    @Test func todaysMealsWaitUntilTheDayIsOver() {
+        var logs = InsightLogs(sleep: (0..<8).map { sleep($0) }, goals: goals)
+        logs.meals = (1...3).map { Meal(name: "sample", date: day($0), calories: 2000, proteinGrams: 150) }
+        logs.meals.append(Meal(name: "breakfast", date: today, calories: 300, proteinGrams: 10))
+        #expect(!ids(logs).contains("calories") && !ids(logs).contains("protein"))
+    }
+
+    @Test func theOldestNightStillSeesTheWorkoutBeforeIt() {
+        let facts = Facts(InsightLogs(sleep: [sleep(13, rating: 1)], workouts: [workout(14)]), today: today, calendar: calendar)
+        #expect(facts.ratingsAfterTraining == [1])
+        #expect(facts.ratingsAfterRest.isEmpty)
+        #expect(facts.trainingDayCount == 0)
+    }
+
+    @Test func daysStillCountWhenClocksChangeAtMidnight() {
+        // in chile the clocks go from midnight to 1 am on september 6, 2026
+        var chile = Calendar(identifier: .gregorian)
+        chile.timeZone = TimeZone(identifier: "America/Santiago")!
+        let noon = chile.date(from: DateComponents(year: 2026, month: 9, day: 6, hour: 12))!
+        let logs = InsightLogs(meals: (0..<8).map {
+            Meal(name: "sample", date: chile.date(byAdding: .day, value: -$0, to: noon)!, calories: 500, proteinGrams: 20)
+        })
+        #expect(Insights.daysLogged(logs, today: noon, calendar: chile) == 8)
+        let points = ChartSeries.meals(logs.meals, metric: .calories, range: .week, today: noon, calendar: chile)
+        #expect(ChartSeries.loggedDays(points) == 7)
+    }
+
     // MARK: wording
 
     @Test func atLeastFourRulesWorkAndEveryOneIsASuggestion() {

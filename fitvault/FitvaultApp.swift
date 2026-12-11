@@ -37,7 +37,10 @@ struct FitvaultApp: App {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background: model.lock?.appWentToBackground()
-            case .active: model.lock?.appBecameActive()
+            case .active:
+                model.lock?.appBecameActive()
+                // us14: notifications may have been turned on or off in the iphone's settings
+                model.reminders?.refreshPermission()
             default: break
             }
             // us15: cover everything, including sheets and alerts, unless the app is active

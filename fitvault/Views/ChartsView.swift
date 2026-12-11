@@ -15,9 +15,11 @@ struct ChartsView: View {
 
     @State private var range: ChartRange = .week
 
+    // the last day on the charts. it moves to the new day at midnight, like the home tab.
+    @State private var today = Date()
+
     var body: some View {
         // worked out once per draw, from the data already loaded in memory
-        let today = Date()
         let allMeals = meals.days.flatMap(\.meals)
 
         List {
@@ -44,6 +46,10 @@ struct ChartsView: View {
                          goal: nil, startsAtZero: false)
         }
         .navigationTitle("progress")
+        .onAppear { today = Date() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            today = Date()
+        }
     }
 
     // one chart with its title and how many days have data
@@ -73,6 +79,12 @@ struct ProgressChart: View {
     // weight changes are small next to the number itself, so its chart zooms in instead of starting at 0
     var startsAtZero = true
 
+    // the days with a date under them: every day, or every 7th day, always including today
+    private var labeledDays: [Date] {
+        let step = range == .week ? 1 : 7
+        return points.reversed().enumerated().filter { $0.offset % step == 0 }.map { $0.element.day }
+    }
+
     var body: some View {
         let runs = ChartSeries.segments(points)
 
@@ -80,12 +92,12 @@ struct ProgressChart: View {
             ForEach(Array(runs.enumerated()), id: \.offset) { index, run in
                 ForEach(run) { point in
                     LineMark(
-                        x: .value("day", point.day, unit: .day),
+                        x: .value("day", point.day),
                         y: .value(unit, point.value ?? 0)
                     )
                     .foregroundStyle(by: .value("run", "run \(index)"))
                     PointMark(
-                        x: .value("day", point.day, unit: .day),
+                        x: .value("day", point.day),
                         y: .value(unit, point.value ?? 0)
                     )
                     .symbolSize(range == .week ? 40 : 15)
@@ -105,11 +117,13 @@ struct ProgressChart: View {
         .chartLegend(.hidden)
         .chartYScale(domain: .automatic(includesZero: startsAtZero))
         // always show the whole range, so empty days at either end are visible too
-        .chartXScale(domain: (points.first?.day ?? Date())...(points.last?.day ?? Date()))
+        // the padding keeps the first and last dots inside the chart
+        .chartXScale(domain: (points.first?.day ?? Date())...(points.last?.day ?? Date()),
+                     range: .plotDimension(padding: 16))
         .chartXAxis {
-            AxisMarks(values: .stride(by: .day, count: range == .week ? 1 : 7)) { value in
+            AxisMarks(preset: .aligned, values: labeledDays) { value in
                 AxisGridLine()
-                AxisValueLabel {
+                AxisValueLabel(anchor: .top) {
                     if let day = value.as(Date.self) {
                         // short lowercase dates, like "dec 4"
                         Text(day.formatted(.dateTime.month(.abbreviated).day()).lowercased())

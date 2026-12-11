@@ -99,6 +99,27 @@ struct ReminderTests {
         #expect(!store.blocked)
     }
 
+    @Test func allowingNotificationsAgainSchedulesTheNewTime() {
+        store.setOn(true, for: .meals)
+        ios.allowed = false
+        ios.fails = true
+        store.refreshPermission()
+        store.setMinutes(20 * 60, for: .meals)
+        ios.allowed = true
+        ios.fails = false
+        store.refreshPermission()
+        #expect(!store.blocked)
+        #expect(ios.scheduled[.meals] == DateComponents(hour: 20, minute: 0))
+    }
+
+    @Test func unreadableSettingsLeaveTheScheduleAlone() {
+        store.setOn(true, for: .meals)
+        database.close()
+        store.reload()
+        #expect(store.meals.isOn)
+        #expect(ios.scheduled[.meals] != nil)
+    }
+
     @Test func aSchedulingProblemIsShown() {
         ios.fails = true
         store.setOn(true, for: .meals)

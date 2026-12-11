@@ -41,7 +41,8 @@ enum ChartSeries {
     static func days(_ range: ChartRange, today: Date, calendar: Calendar = .current) -> [Date] {
         let last = calendar.startOfDay(for: today)
         return (0..<range.rawValue).reversed().compactMap { back in
-            calendar.date(byAdding: .day, value: -back, to: last)
+            // startOfDay again, for days when the clocks change at midnight
+            calendar.date(byAdding: .day, value: -back, to: last).map { calendar.startOfDay(for: $0) }
         }
     }
 

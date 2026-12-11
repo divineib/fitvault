@@ -9,8 +9,12 @@ struct SettingsStore {
 
     // reads a setting as text, or nil if it was never saved
     func string(_ name: String) -> String? {
-        let rows = try? database.query("SELECT value FROM settings WHERE name = ?;", [.text(name)])
-        return rows?.first?.text("value")
+        (try? stringOrFail(name)) ?? nil
+    }
+
+    // same as string, but passes on a database error instead of hiding it
+    func stringOrFail(_ name: String) throws -> String? {
+        try database.query("SELECT value FROM settings WHERE name = ?;", [.text(name)]).first?.text("value")
     }
 
     // reads a setting as a whole number

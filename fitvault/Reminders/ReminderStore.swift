@@ -35,11 +35,8 @@ final class ReminderStore: ObservableObject {
     // deleting all data (nothing is saved then, so every reminder is canceled).
     func reload() {
         for kind in ReminderKind.allCases {
-            var loaded = ReminderSetting(minutes: kind.defaultMinutes)
-            loaded.isOn = settings.int(onKey(kind)) == 1
-            if let minutes = settings.int(timeKey(kind)), (0..<24 * 60).contains(minutes) {
-                loaded.minutes = minutes
-            }
+            // if the settings can't be read, leave what's already scheduled alone
+            guard let loaded = try? load(kind) else { continue }
             show(loaded, for: kind)
             schedule(kind)
         }
@@ -69,15 +66,28 @@ final class ReminderStore: ObservableObject {
         change(kind) { $0.minutes = minutes }
     }
 
-    // checks if notifications were turned off since a reminder was turned on
+    // checks if notifications were turned off since a reminder was turned on.
+    // when they're allowed again, the reminders are scheduled again too.
     func refreshPermission() {
         scheduler.checkPermission { [weak self] allowed in
             guard let self else { return }
+            let wasBlocked = self.blocked
             self.blocked = !allowed && (self.meals.isOn || self.sleep.isOn)
+            if wasBlocked && allowed { ReminderKind.allCases.forEach(self.schedule) }
         }
     }
 
     // MARK: helpers
+
+    // reads one reminder's saved settings
+    private func load(_ kind: ReminderKind) throws -> ReminderSetting {
+        var loaded = ReminderSetting(minutes: kind.defaultMinutes)
+        loaded.isOn = try settings.stringOrFail(onKey(kind)) == "1"
+        if let minutes = try settings.stringOrFail(timeKey(kind)).flatMap({ Int($0) }), (0..<24 * 60).contains(minutes) {
+            loaded.minutes = minutes
+        }
+        return loaded
+    }
 
     // saves the new setting, then shows and schedules it. if it can't be saved, nothing changes.
     private func change(_ kind: ReminderKind, _ edit: (inout ReminderSetting) -> Void) {
