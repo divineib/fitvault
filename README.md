@@ -7,6 +7,7 @@ a private health tracker for iphone. log workouts, meals, sleep, and body weight
 - all data is saved in an sqlite database encrypted with sqlcipher (256-bit aes).
 - the database key is random, made on first launch, and kept in the ios keychain. it never leaves the device and is never in the code.
 - the app is locked with a 4 to 6 digit pin or face id / touch id. the pin is never saved, only a salted pbkdf2 hash of it.
+- the database is left out of phone backups, since it can't be opened on any other phone. use export to keep a copy.
 - after 5 wrong pins, entry is blocked for 30 seconds, even if the app is closed and opened again.
 - food search sends only the words you search for to the usda food database. nothing from your logs leaves the phone, and search words aren't saved on disk.
 
@@ -26,6 +27,9 @@ a private health tracker for iphone. log workouts, meals, sleep, and body weight
 - workout templates: save a workout as a template, start a new workout from it, rename or delete templates
 - sleep log: hours and a 1 to 5 rating, one entry per date
 - body weight log in lbs or kg, with the change from the last entry
+- progress charts for calories, protein, sleep, and weight over 7 or 30 days. days with nothing logged are gaps
+- insights on the home tab once 7 days have logs: simple suggestions worked out on the phone, not medical advice
+- daily reminders to log meals and sleep, each with its own time. they never show health numbers
 - export all data as csv files (workouts, meals, sleep, weight), or delete all data after entering your pin
 
 ## build and run
