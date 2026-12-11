@@ -55,6 +55,8 @@ enum AutoLockRule {
     // true if the app was in the background long enough to need the pin again
     static func shouldLock(backgroundedAt: Date?, now: Date) -> Bool {
         guard let backgroundedAt else { return false }
-        return now.timeIntervalSince(backgroundedAt) >= backgroundTimeout
+        let away = now.timeIntervalSince(backgroundedAt)
+        // less than zero means the phone's clock was turned back, so lock to be safe
+        return away >= backgroundTimeout || away < 0
     }
 }

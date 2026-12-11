@@ -45,4 +45,5 @@ struct ContentView: View {
         .environmentObject(model.sleep!)
         .environmentObject(model.weight!)
         .environmentObject(model.templates!)
+        .environmentObject(model.reminders!)
 }

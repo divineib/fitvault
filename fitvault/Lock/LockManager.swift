@@ -35,7 +35,12 @@ final class LockManager: ObservableObject {
     init(settings: SettingsStore, iterations: Int = PinHasher.defaultIterations) {
         self.settings = settings
         self.iterations = iterations
-        hasPin = settings.string(Keys.pinHash) != nil
+        // if the database can't be read, act locked. otherwise anyone could make a new pin.
+        do {
+            hasPin = try settings.stringOrFail(Keys.pinHash) != nil
+        } catch {
+            hasPin = true
+        }
         biometricsEnabled = settings.string(Keys.biometrics) == "1"
 
         // load the wrong-pin state, so a block survives closing the app
@@ -49,13 +54,16 @@ final class LockManager: ObservableObject {
 
     // MARK: creating the pin
 
-    // saves a new pin as a salted hash and unlocks the app
+    // saves a new pin as a salted hash and unlocks the app.
+    // if anything can't be saved, nothing is kept and the error is passed on.
     func createPin(_ pin: String, useBiometrics: Bool) throws {
-        guard PinRules.isValid(pin) else { return }
+        guard !hasPin, PinRules.isValid(pin) else { return }
         let made = try PinHasher.makeHash(pin: pin, iterations: iterations)
-        settings.set(Keys.pinHash, to: made.hash.hexString)
-        settings.set(Keys.pinSalt, to: made.salt.hexString)
-        settings.set(Keys.pinIterations, to: String(made.iterations))
+        try settings.database.transaction {
+            try settings.setOrFail(Keys.pinHash, to: made.hash.hexString)
+            try settings.setOrFail(Keys.pinSalt, to: made.salt.hexString)
+            try settings.setOrFail(Keys.pinIterations, to: String(made.iterations))
+        }
         setBiometrics(enabled: useBiometrics)
         hasPin = true
         isUnlocked = true

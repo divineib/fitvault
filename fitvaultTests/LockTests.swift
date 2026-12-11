@@ -65,7 +65,38 @@ struct LockTests {
         #expect(!lock.isUnlocked)
     }
 
+    @Test func turningTheClockBackLocks() {
+        #expect(AutoLockRule.shouldLock(backgroundedAt: start, now: start.addingTimeInterval(-60)))
+    }
+
     // MARK: lock manager
+
+    @Test func unreadableDatabaseActsLocked() throws {
+        let settings = SettingsStore(database: try TestHelpers.makeDatabase())
+        settings.database.close()
+        let lock = try makeLock(settings: settings)
+        // the lock screen shows, not the create a pin screen
+        #expect(lock.hasPin)
+        #expect(!lock.isUnlocked)
+        #expect(!lock.tryPin("1234"))
+    }
+
+    @Test func pinThatCantBeSavedDoesntUnlock() throws {
+        let settings = SettingsStore(database: try TestHelpers.makeDatabase())
+        let lock = try makeLock(settings: settings)
+        settings.database.close()
+        #expect(throws: (any Error).self) { try lock.createPin("1234", useBiometrics: false) }
+        #expect(!lock.hasPin)
+        #expect(!lock.isUnlocked)
+    }
+
+    @Test func aPinCantBeReplacedByCreatingAnother() throws {
+        let lock = try makeLock()
+        try lock.createPin("1234", useBiometrics: false)
+        try lock.createPin("9999", useBiometrics: false)
+        #expect(lock.tryPin("1234"))
+        #expect(!lock.tryPin("9999"))
+    }
 
     @Test func newPinIsSavedAsHashNotPlainText() throws {
         let settings = SettingsStore(database: try TestHelpers.makeDatabase())

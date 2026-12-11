@@ -26,8 +26,16 @@ enum KeychainHelper {
         return status == errSecSuccess
     }
 
-    // reads data for an account name, or nil if nothing is saved
+    // reads data for an account name, or nil if nothing is saved or it can't be read
     static func read(account: String) -> Data? {
+        (try? readOrFail(account: account)) ?? nil
+    }
+
+    // the item couldn't be read right now (for example, the phone is locked)
+    struct ReadFailed: Error {}
+
+    // same as read, but tells "nothing is saved" (nil) apart from "couldn't read it" (an error)
+    static func readOrFail(account: String) throws -> Data? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -37,8 +45,9 @@ enum KeychainHelper {
         ]
         var result: AnyObject?
         let status = SecItemCopyMatching(query as CFDictionary, &result)
-        guard status == errSecSuccess else { return nil }
-        return result as? Data
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = result as? Data else { throw ReadFailed() }
+        return data
     }
 
     // removes the item for an account name

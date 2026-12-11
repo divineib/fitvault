@@ -167,9 +167,9 @@ acceptance criteria:
 as a user, i want charts of my calories, protein, sleep, and weight so that i can see trends over time.
 
 acceptance criteria:
-- [ ] charts can show the last 7 days or the last 30 days
-- [ ] days with no data show as gaps, not zeros
-- [ ] charts load in under 2 seconds with 90 days of data
+- [x] charts can show the last 7 days or the last 30 days
+- [x] days with no data show as gaps, not zeros
+- [x] charts load in under 2 seconds with 90 days of data
 
 ---
 
@@ -182,9 +182,9 @@ acceptance criteria:
 as a user, i want personalized insights from my logs so that i know what to change.
 
 acceptance criteria:
-- [ ] at least 4 insight rules work, and they run on the phone
-- [ ] insights only appear once there are 7 or more days of data
-- [ ] every insight is worded as a suggestion, not medical advice
+- [x] at least 4 insight rules work, and they run on the phone
+- [x] insights only appear once there are 7 or more days of data
+- [x] every insight is worded as a suggestion, not medical advice
 
 ---
 
@@ -213,9 +213,9 @@ acceptance criteria:
 as a user, i want reminders to log my meals and sleep so that i don't forget.
 
 acceptance criteria:
-- [ ] each reminder can be turned on or off and given a time
-- [ ] notifications never show health numbers on the lock screen
-- [ ] reminders still work after the phone restarts
+- [x] each reminder can be turned on or off and given a time
+- [x] notifications never show health numbers on the lock screen
+- [x] reminders still work after the phone restarts
 
 ---
 

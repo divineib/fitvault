@@ -19,7 +19,7 @@ enum AppDatabase {
     // opens the real app database with the key from the keychain
     static func openDefault() throws -> Database {
         let key = try DatabaseKey.loadOrCreate()
-        let url = try fileURL()
+        var url = try fileURL()
         let db = try Database(path: url.path, key: key)
 
         // extra apple file protection on top of sqlcipher
@@ -27,6 +27,12 @@ enum AppDatabase {
             [.protectionKey: FileProtectionType.complete],
             ofItemAtPath: url.path
         )
+
+        // keep it out of backups. the key never leaves this phone, so a restored copy
+        // could never be opened on another one.
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? url.setResourceValues(values)
 
         try createTables(in: db)
         return db

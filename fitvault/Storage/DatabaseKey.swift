@@ -17,9 +17,11 @@ enum DatabaseKey {
     // 32 bytes = a 256-bit aes key
     static let keyLength = 32
 
-    // returns the saved key, or makes a new random one the first time
+    // returns the saved key, or makes a new random one the first time.
+    // if the keychain can't be read right now, this throws instead of making a new key,
+    // because replacing the saved key would lose all the data.
     static func loadOrCreate(account: String = defaultAccount) throws -> Data {
-        if let existing = KeychainHelper.read(account: account) {
+        if let existing = try KeychainHelper.readOrFail(account: account) {
             return existing
         }
 
