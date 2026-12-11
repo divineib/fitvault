@@ -17,6 +17,7 @@ struct CreatePinView: View {
     @State private var pin = ""
     @State private var message: String?
     @State private var useBiometrics = true
+    @State private var problem: String?
 
     var body: some View {
         VStack(spacing: 24) {
@@ -34,6 +35,7 @@ struct CreatePinView: View {
             Spacer()
         }
         .padding()
+        .problemAlert($problem)
     }
 
     // MARK: steps
@@ -79,7 +81,11 @@ struct CreatePinView: View {
             }
 
             Button("done") {
-                try? lock.createPin(firstPin, useBiometrics: useBiometrics && Biometrics.isAvailable())
+                do {
+                    try lock.createPin(firstPin, useBiometrics: useBiometrics && Biometrics.isAvailable())
+                } catch {
+                    problem = "your pin couldn't be saved. please try again."
+                }
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
