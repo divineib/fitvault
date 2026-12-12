@@ -2,7 +2,8 @@
 // what: draws fitvault's app icon: a round vault door with a dumbbell as its handle,
 //       as frosted glass on green, with soft green edges and a shadow.
 //       it's drawn at 4 times the size and then shrunk, so the edges come out smooth.
-//       run: xcrun swiftc -o /tmp/make-icon tools/make-icon.swift && /tmp/make-icon fitvault/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+//       run: xcrun swiftc -O -o /tmp/make-icon tools/make-icon.swift && /tmp/make-icon fitvault/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+//       add "book" at the end to draw the docs icon instead: an open book with the dumbbell cut out of it.
 // story: us18
 import CoreGraphics
 import ImageIO
@@ -44,9 +45,40 @@ func bar(_ c: CGContext, _ rect: CGRect, _ radius: CGFloat) {
     c.fillPath()
 }
 
+// true when drawing the docs icon (the open book)
+let drawBook = CommandLine.arguments.count > 2 && CommandLine.arguments[2] == "book"
+
+// the open book for the docs icon: two pages that curve up toward the spine,
+// with the dumbbell cut out across the middle
+func drawBookSymbol(_ c: CGContext, solid: () -> Void, hole: () -> Void) {
+    solid()
+    for side in [-1.0, 1.0] as [CGFloat] {
+        // each page is lowest at the spine and rises toward its outer edge
+        let page = CGMutablePath()
+        page.move(to: CGPoint(x: 512 + side * 24, y: 250))                                   // spine, bottom
+        page.addQuadCurve(to: CGPoint(x: 512 + side * 340, y: 320), control: CGPoint(x: 512 + side * 190, y: 255))
+        page.addLine(to: CGPoint(x: 512 + side * 340, y: 760))                                // outer edge
+        page.addQuadCurve(to: CGPoint(x: 512 + side * 24, y: 690), control: CGPoint(x: 512 + side * 190, y: 695))
+        page.closeSubpath()
+        // fill the page, then its rounded outline, as two separate fills so they don't cancel out
+        c.addPath(page)
+        c.fillPath()
+        c.addPath(page.copy(strokingWithWidth: 36, lineCap: .round, lineJoin: .round, miterLimit: 10))
+        c.fillPath()
+    }
+    // the dumbbell, cut out of the pages
+    hole()
+    bar(c, CGRect(x: 372, y: 484, width: 280, height: 34), 17)
+    for side in [-1.0, 1.0] as [CGFloat] {
+        bar(c, CGRect(x: 512 + side * 84 - 31, y: 408, width: 62, height: 186), 21)
+        bar(c, CGRect(x: 512 + side * 131 - 20, y: 443, width: 40, height: 116), 16)
+    }
+}
+
 // the shape of the symbol: a thick ring with 8 bolts, and a dumbbell across the middle.
 // "solid" fills the symbol, "hole" fills the small hole in the middle of the dial.
 func drawSymbol(_ c: CGContext, solid: () -> Void, hole: () -> Void) {
+    if drawBook { drawBookSymbol(c, solid: solid, hole: hole); return }
     solid()
     // the ring
     let ring = CGPath(ellipseIn: CGRect(x: 512 - 340, y: 512 - 340, width: 680, height: 680), transform: nil)
