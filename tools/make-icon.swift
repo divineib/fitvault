@@ -3,7 +3,6 @@
 //       as frosted glass on green, with soft green edges and a shadow.
 //       it's drawn at 4 times the size and then shrunk, so the edges come out smooth.
 //       run: xcrun swiftc -O -o /tmp/make-icon tools/make-icon.swift && /tmp/make-icon fitvault/Assets.xcassets/AppIcon.appiconset/icon-1024.png
-//       add "book" at the end to draw the docs icon instead: an open book with the dumbbell cut out of it.
 // story: us18
 import CoreGraphics
 import ImageIO

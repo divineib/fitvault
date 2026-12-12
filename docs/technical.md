@@ -60,6 +60,3 @@ xcrun simctl launch booted com.divineib.fitvault -sample-history
 
 food search needs a free key from [api.data.gov](https://api.data.gov/signup). copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig` and put the key there. that file is ignored by git, so the key never ends up in the repo.
 
-## app icon
-
-the icon is drawn in code by `tools/make-icon.swift`. add `book` at the end to draw the docs icon instead.
