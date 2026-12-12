@@ -116,7 +116,7 @@ let glow = [color(0xFFFFFF, 0.14), color(0xFFFFFF, 0)] as CFArray
 icon.drawRadialGradient(CGGradient(colorsSpace: space, colors: glow, locations: [0, 1])!,
                         startCenter: CGPoint(x: 512, y: 860), startRadius: 0,
                         endCenter: CGPoint(x: 512, y: 860), endRadius: 600, options: [])
-// a see-through border just outside the symbol, a few pixels wide, like the edge of thick glass
+// a see-through border just outside the symbol, 4 pixels wide, like the edge of thick glass
 let solidSymbol = layer()
 solidSymbol.clip(to: full, mask: mask)
 solidSymbol.setFillColor(color(0xFFFFFF))
@@ -125,7 +125,7 @@ let solidImage = solidSymbol.makeImage()!
 let border = layer()
 for step in 0..<16 {
     let angle = CGFloat(step) * .pi / 8
-    border.draw(solidImage, in: full.offsetBy(dx: cos(angle) * 9, dy: sin(angle) * 9))
+    border.draw(solidImage, in: full.offsetBy(dx: cos(angle) * 4, dy: sin(angle) * 4))
 }
 border.setBlendMode(.sourceIn)
 border.setFillColor(color(0xCFF5E2, 0.35))
