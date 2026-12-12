@@ -35,8 +35,6 @@ see the [documentation](docs/documentation.md) for how each part of the app work
 - a mac with xcode 27 or later
 - an iphone simulator or iphone on ios 17 or later
 
-xcode only runs on macs, so on windows or linux you can't build the app yourself. the [documentation](docs/documentation.md) walks through every screen with screenshots instead.
-
 ### build and run
 
 1. clone the repo and open `fitvault.xcodeproj`.
@@ -57,4 +55,4 @@ xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platf
 
 ## license
 
-fitvault is open source under the [mit license](LICENSE). you can use, change, and share the code, as long as the license notice comes with it.
+fitvault is open source under the [mit license](LICENSE).
