@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.swift.org"><img src="https://img.shields.io/badge/swift-1A7A52?style=flat&logo=swift&logoColor=white" alt="swift" /></a>
-  <a href="https://developer.apple.com/xcode/swiftui/"><img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat&logo=swift&logoColor=white" alt="swiftui" /></a>
+  <a href="https://developer.apple.com/swiftui/"><img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat&logo=swift&logoColor=white" alt="swiftui" /></a>
   <a href="https://developer.apple.com/ios/"><img src="https://img.shields.io/badge/ios_17+-1A7A52?style=flat&logo=apple&logoColor=white" alt="ios 17+" /></a>
   <a href="https://github.com/sqlcipher/sqlcipher"><img src="https://img.shields.io/badge/sqlcipher-1A7A52?style=flat&logo=sqlite&logoColor=white" alt="sqlcipher" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-mit-1A7A52?style=flat" alt="mit license" /></a>
