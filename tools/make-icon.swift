@@ -1,6 +1,7 @@
 // file: make-icon.swift
 // what: draws fitvault's app icon: a round vault door with a dumbbell as its handle,
-//       as frosted glass on green, with crisp light edges and a soft shadow.
+//       as frosted glass on green, with soft green edges and a shadow.
+//       it's drawn at 4 times the size and then shrunk, so the edges come out smooth.
 //       run: xcrun swiftc -o /tmp/make-icon tools/make-icon.swift && /tmp/make-icon fitvault/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 // story: us18
 import CoreGraphics
@@ -9,6 +10,8 @@ import UniformTypeIdentifiers
 import Foundation
 
 let size = 1024
+let scale: CGFloat = 4          // draw this many times bigger, then shrink at the end
+let big = Int(CGFloat(size) * scale)
 let full = CGRect(x: 0, y: 0, width: size, height: size)
 let center = CGPoint(x: 512, y: 512)
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -21,8 +24,15 @@ func color(_ hex: Int, _ alpha: CGFloat = 1) -> CGColor {
 
 // a see-through drawing surface the size of the icon
 func layer() -> CGContext {
-    CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-              space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    let c = CGContext(data: nil, width: big, height: big, bitsPerComponent: 8, bytesPerRow: 0,
+                      space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    c.scaleBy(x: scale, y: scale)   // so all the numbers below stay in 1024 units
+    return c
+}
+
+// shadows don't follow scaleBy, so their sizes are scaled by hand
+func shadow(_ c: CGContext, dx: CGFloat = 0, dy: CGFloat = 0, blur: CGFloat, _ shade: CGColor?) {
+    c.setShadow(offset: CGSize(width: dx * scale, height: dy * scale), blur: blur * scale, color: shade)
 }
 
 func circle(_ c: CGContext, _ r: CGFloat, at p: CGPoint = center) {
@@ -60,8 +70,9 @@ func drawSymbol(_ c: CGContext, solid: () -> Void, hole: () -> Void) {
 }
 
 // 1. a mask: white where the symbol is
-let maskContext = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+let maskContext = CGContext(data: nil, width: big, height: big, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)!
+maskContext.scaleBy(x: scale, y: scale)
 maskContext.setFillColor(gray: 0, alpha: 1)
 maskContext.fill(full)
 drawSymbol(maskContext, solid: { maskContext.setFillColor(gray: 1, alpha: 1) },
@@ -85,30 +96,29 @@ let frost = [color(0xF4FFF9, 0.78), color(0xCFF5E2, 0.42)] as CFArray
 symbol.drawLinearGradient(CGGradient(colorsSpace: space, colors: frost, locations: [0, 1])!,
                           start: CGPoint(x: 0, y: 900), end: CGPoint(x: 0, y: 120), options: [])
 // a faint darker glow just inside the edge, so it looks like thick glass
-symbol.setShadow(offset: .zero, blur: 14, color: color(0x0E4A33, 0.18))
+shadow(symbol, blur: 14, color(0x0E4A33, 0.18))
 symbol.draw(outsideImage, in: full)
-symbol.setShadow(offset: .zero, blur: 0, color: nil)
-// a crisp bright rim: the outside nudged inward 5 pixels in every direction, painted white
+shadow(symbol, blur: 0, nil)
+// a crisp rim: the outside nudged inward 5 pixels in every direction, painted a deeper mint
 let rim = layer()
 rim.clip(to: full, mask: mask)
-for step in 0..<16 {
-    let angle = CGFloat(step) * .pi / 8
+for step in 0..<48 {
+    let angle = CGFloat(step) * .pi / 24
     rim.draw(outsideImage, in: full.offsetBy(dx: cos(angle) * 5, dy: sin(angle) * 5))
 }
 rim.setBlendMode(.sourceIn)
-rim.setFillColor(color(0xFFFFFF, 0.8))
+rim.setFillColor(color(0x9ED6BA, 0.95))
 rim.fill(full)
 symbol.draw(rim.makeImage()!, in: full)
 // light from the top, a little shade at the bottom
-symbol.setShadow(offset: CGSize(width: 0, height: -6), blur: 7, color: color(0xFFFFFF, 0.7))
+shadow(symbol, dy: -6, blur: 7, color(0xE6FBEF, 0.35))
 symbol.draw(outsideImage, in: full)
-symbol.setShadow(offset: CGSize(width: 0, height: 7), blur: 10, color: color(0x0E4A33, 0.35))
+shadow(symbol, dy: 7, blur: 10, color(0x0E4A33, 0.35))
 symbol.draw(outsideImage, in: full)
 let symbolImage = symbol.makeImage()!
 
 // 4. the icon: a green gradient, a soft glow near the top, then the glass symbol with a shadow under it
-let icon = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-                     space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+let icon = layer()
 let greens = [color(0x4CC28C), color(0x1F8C5E), color(0x0F6340)] as CFArray
 icon.drawLinearGradient(CGGradient(colorsSpace: space, colors: greens, locations: [0, 0.55, 1])!,
                         start: CGPoint(x: 0, y: 1024), end: .zero, options: [])
@@ -116,29 +126,35 @@ let glow = [color(0xFFFFFF, 0.14), color(0xFFFFFF, 0)] as CFArray
 icon.drawRadialGradient(CGGradient(colorsSpace: space, colors: glow, locations: [0, 1])!,
                         startCenter: CGPoint(x: 512, y: 860), startRadius: 0,
                         endCenter: CGPoint(x: 512, y: 860), endRadius: 600, options: [])
-// a see-through border just outside the symbol, 4 pixels wide, like the edge of thick glass
+// a see-through darker green border just outside the symbol, 4 pixels wide, like the edge of thick glass
 let solidSymbol = layer()
 solidSymbol.clip(to: full, mask: mask)
 solidSymbol.setFillColor(color(0xFFFFFF))
 solidSymbol.fill(full)
 let solidImage = solidSymbol.makeImage()!
 let border = layer()
-for step in 0..<16 {
-    let angle = CGFloat(step) * .pi / 8
+for step in 0..<48 {
+    let angle = CGFloat(step) * .pi / 24
     border.draw(solidImage, in: full.offsetBy(dx: cos(angle) * 4, dy: sin(angle) * 4))
 }
 border.setBlendMode(.sourceIn)
-border.setFillColor(color(0xCFF5E2, 0.35))
+border.setFillColor(color(0x2E8A60, 0.6))
 border.fill(full)
 let borderImage = border.makeImage()!
 
-icon.setShadow(offset: CGSize(width: 0, height: -16), blur: 34, color: color(0x062A1C, 0.40))
+shadow(icon, dy: -16, blur: 34, color(0x062A1C, 0.40))
 icon.draw(borderImage, in: full)
-icon.setShadow(offset: .zero, blur: 0, color: nil)
+shadow(icon, blur: 0, nil)
 icon.draw(symbolImage, in: full)
+
+// 5. shrink the big drawing down to 1024 x 1024 with smooth scaling
+let final = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                      space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+final.interpolationQuality = .high
+final.draw(icon.makeImage()!, in: full)
 
 let url = URL(fileURLWithPath: CommandLine.arguments[1]) as CFURL
 let dest = CGImageDestinationCreateWithURL(url, UTType.png.identifier as CFString, 1, nil)!
-CGImageDestinationAddImage(dest, icon.makeImage()!, nil)
+CGImageDestinationAddImage(dest, final.makeImage()!, nil)
 CGImageDestinationFinalize(dest)
 print("ok")
