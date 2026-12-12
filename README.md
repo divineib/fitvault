@@ -52,7 +52,7 @@ xcrun simctl launch booted com.divineib.fitvault -sample-history
 ### run the tests
 
 ```bash
-xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
 ## license
