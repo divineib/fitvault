@@ -91,7 +91,7 @@ struct CreatePinView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            // dark text on the light gold button in dark mode, white text in light mode
+            // dark text on the light green button in dark mode, white text in light mode
             .foregroundStyle(Color(.systemBackground))
         }
     }
