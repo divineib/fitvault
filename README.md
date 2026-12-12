@@ -17,10 +17,10 @@ a private health tracker for iphone. log workouts, meals, sleep, and weight. eve
 ## preview
 
 <p align="center">
-  <img src="docs/screenshots/66-home.png" width="190" alt="home tab" />
-  <img src="docs/screenshots/67-workout-editor.png" width="190" alt="workout editor" />
-  <img src="docs/screenshots/75-charts-7-days.png" width="190" alt="progress charts" />
-  <img src="docs/screenshots/79-security.png" width="190" alt="security checks" />
+  <img src="docs/screenshots/66-home.png" width="170" alt="home tab" />
+  <img src="docs/screenshots/67-workout-editor.png" width="170" alt="workout editor" />
+  <img src="docs/screenshots/75-charts-7-days.png" width="170" alt="progress charts" />
+  <img src="docs/screenshots/79-security.png" width="170" alt="security checks" />
 </p>
 
 ## documentation
