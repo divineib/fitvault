@@ -45,7 +45,7 @@ struct TemplateListView: View {
                         newName = template.name
                         renaming = template
                     }
-                    .tint(.blue)
+                    .tint(.brown)
                 }
             }
         }

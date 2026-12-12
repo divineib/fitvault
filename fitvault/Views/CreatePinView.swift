@@ -22,9 +22,11 @@ struct CreatePinView: View {
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image(systemName: "lock.shield.fill")
-                .font(.system(size: 48))
-                .foregroundStyle(.tint)
+            // the app icon, a vault door with a dumbbell handle
+            Image("AppMark")
+                .resizable()
+                .frame(width: 72, height: 72)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
 
             switch step {
             case .enter, .confirm:
@@ -89,6 +91,8 @@ struct CreatePinView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            // dark text on the light gold button in dark mode, white text in light mode
+            .foregroundStyle(Color(.systemBackground))
         }
     }
 

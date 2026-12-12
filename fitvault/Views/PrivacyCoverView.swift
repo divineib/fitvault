@@ -21,9 +21,11 @@ struct PrivacyCoverView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 12) {
-                Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 52))
-                    .foregroundStyle(.tint)
+                // the app icon, a vault door with a dumbbell handle
+                Image("AppMark")
+                    .resizable()
+                    .frame(width: 72, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
                 Text("fitvault")
                     .font(.title2.bold())
             }
