@@ -69,11 +69,13 @@ drawSymbol(maskContext, solid: { maskContext.setFillColor(gray: 1, alpha: 1) },
 let mask = maskContext.makeImage()!
 
 // 2. the opposite: solid everywhere except the symbol (used to shade the symbol's edges)
+// it's a light mint, not black, so its soft edge pixels never leave a dark line around the symbol
+let mint = color(0xE6FBEF)
 let outside = layer()
-outside.setFillColor(color(0x000000))
+outside.setFillColor(mint)
 outside.fill(full)
 drawSymbol(outside, solid: { outside.setBlendMode(.clear) },
-           hole: { outside.setBlendMode(.normal); outside.setFillColor(color(0x000000)) })
+           hole: { outside.setBlendMode(.normal); outside.setFillColor(mint) })
 let outsideImage = outside.makeImage()!
 
 // 3. the glass symbol: see-through white, brighter at the top, with a crisp light rim
@@ -114,7 +116,25 @@ let glow = [color(0xFFFFFF, 0.14), color(0xFFFFFF, 0)] as CFArray
 icon.drawRadialGradient(CGGradient(colorsSpace: space, colors: glow, locations: [0, 1])!,
                         startCenter: CGPoint(x: 512, y: 860), startRadius: 0,
                         endCenter: CGPoint(x: 512, y: 860), endRadius: 600, options: [])
-icon.setShadow(offset: CGSize(width: 0, height: -16), blur: 34, color: color(0x062A1C, 0.45))
+// a see-through border just outside the symbol, a few pixels wide, like the edge of thick glass
+let solidSymbol = layer()
+solidSymbol.clip(to: full, mask: mask)
+solidSymbol.setFillColor(color(0xFFFFFF))
+solidSymbol.fill(full)
+let solidImage = solidSymbol.makeImage()!
+let border = layer()
+for step in 0..<16 {
+    let angle = CGFloat(step) * .pi / 8
+    border.draw(solidImage, in: full.offsetBy(dx: cos(angle) * 9, dy: sin(angle) * 9))
+}
+border.setBlendMode(.sourceIn)
+border.setFillColor(color(0xCFF5E2, 0.35))
+border.fill(full)
+let borderImage = border.makeImage()!
+
+icon.setShadow(offset: CGSize(width: 0, height: -16), blur: 34, color: color(0x062A1C, 0.40))
+icon.draw(borderImage, in: full)
+icon.setShadow(offset: .zero, blur: 0, color: nil)
 icon.draw(symbolImage, in: full)
 
 let url = URL(fileURLWithPath: CommandLine.arguments[1]) as CFURL
