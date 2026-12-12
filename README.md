@@ -1,51 +1,60 @@
+<p align="center">
+  <img src="docs/assets/icon.png" alt="fitvault icon" width="200" />
+</p>
+
+<p align="center">
+  <a href="https://www.swift.org"><img src="https://img.shields.io/badge/swift-1A7A52?style=flat&logo=swift&logoColor=white" alt="swift" /></a>
+  <a href="https://developer.apple.com/swiftui/"><img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat&logo=swift&logoColor=white" alt="swiftui" /></a>
+  <a href="https://developer.apple.com/ios/"><img src="https://img.shields.io/badge/ios_17+-1A7A52?style=flat&logo=apple&logoColor=white" alt="ios 17+" /></a>
+  <a href="https://github.com/sqlcipher/sqlcipher"><img src="https://img.shields.io/badge/sqlcipher-1A7A52?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGQ9Ik03IDExVjcuNWE1IDUgMCAwIDEgMTAgMFYxMSIvPjxyZWN0IHg9IjMuNSIgeT0iMTAiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMyIgcng9IjEuNSIgZmlsbD0id2hpdGUiLz48ZyBmaWxsPSIjMUE3QTUyIj48cmVjdCB4PSI2IiB5PSIxMyIgd2lkdGg9IjUiIGhlaWdodD0iMS42Ii8%2BPHJlY3QgeD0iMTIuNSIgeT0iMTMiIHdpZHRoPSI1LjUiIGhlaWdodD0iMS42Ii8%2BPHJlY3QgeD0iNiIgeT0iMTYuMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEuNiIvPjxyZWN0IHg9IjYiIHk9IjE5LjYiIHdpZHRoPSI4IiBoZWlnaHQ9IjEuNiIvPjwvZz48L3N2Zz4%3D" alt="sqlcipher" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-mit-1A7A52?style=flat" alt="mit license" /></a>
+  <a href="fitvaultTests"><img src="https://img.shields.io/badge/tests-251_passing-0F6340?style=flat&logo=xcode&logoColor=white" alt="251 tests passing" /></a>
+</p>
+
 # fitvault
 
-a private health tracker for iphone. log workouts, meals, sleep, and body weight. everything stays on your phone, encrypted. no accounts, no servers.
+a private health tracker for iphone. log workouts, meals, sleep, and weight. everything stays on your phone, encrypted, with no accounts and no servers.
 
-## privacy
+## preview
 
-- all data is saved in an sqlite database encrypted with sqlcipher (256-bit aes).
-- the database key is random, made on first launch, and kept in the ios keychain. it never leaves the device and is never in the code.
-- the app is locked with a 4 to 6 digit pin or face id / touch id. the pin is never saved, only a salted pbkdf2 hash of it.
-- the database is left out of phone backups, since it can't be opened on any other phone. use export to keep a copy.
-- after 5 wrong pins, entry is blocked for 30 seconds, even if the app is closed and opened again.
-- food search sends only the words you search for to the usda food database. nothing from your logs leaves the phone, and search words aren't saved on disk.
+<p align="center">
+  <img src="docs/screenshots/66-home.png" width="200" alt="home tab" />
+  <img src="docs/screenshots/67-workout-editor.png" width="200" alt="workout editor" />
+  <img src="docs/screenshots/75-charts-7-days.png" width="200" alt="progress charts" />
+  <img src="docs/screenshots/79-security.png" width="200" alt="security checks" />
+</p>
 
-## what works so far
+## documentation
 
-- encrypted storage, with a security screen in settings that shows the checks passing
-- app lock: create a pin on first launch, unlock with the pin or face id, auto-lock after 2 minutes in the background
-- workout log: log exercises with sets, reps, and weight (lbs). "add set" copies the last set. history is newest first, and workouts can be edited or deleted.
-- meal log: log meals with calories and protein (carbs and fat optional). meals are grouped by day with daily totals.
-- food search: search the usda food database, pick a serving, and the meal form fills itself in. if you're offline, you can still type the numbers in.
-- daily goals for calories, protein, and sleep, shown next to each day's totals
-- the app switcher shows a plain cover instead of your data, even over open sheets
-- deleting anything asks first
-- home tab: today's calories and protein next to the goals with progress bars, and whether a workout was logged today
-- timed exercises like an incline walk (minutes, speed, incline) or stretching, next to lifting in the same workout, and an optional time for each lifting set
-- exercise name suggestions from your past workouts
-- workout templates: save a workout as a template, start a new workout from it, rename or delete templates
-- sleep log: hours and a 1 to 5 rating, one entry per date
-- body weight log in lbs or kg, with the change from the last entry
-- progress charts for calories, protein, sleep, and weight over 7 or 30 days. days with nothing logged are gaps
-- insights on the home tab once 7 days have logs: simple suggestions worked out on the phone, not medical advice
-- daily reminders to log meals and sleep, each with its own time. they never show health numbers
-- export all data as csv files (workouts, meals, sleep, weight), or delete all data after entering your pin
+see the [documentation](docs/documentation.md) for how each part of the app works.
 
-## build and run
+## getting started
 
-built with xcode 27. runs on ios 17 or later.
+### what you need
 
-1. for food search, get a free api key at https://api.data.gov/signup, copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig`, and put your key in it. git ignores that file, so the key stays out of the repo. without a key the app still builds, and food search says it isn't set up.
-2. open `fitvault.xcodeproj` in xcode.
+- a mac with xcode 27 or later
+- an iphone simulator or iphone on ios 17 or later
+
+### build and run
+
+1. clone the repo and open `fitvault.xcodeproj`.
+2. optional, for food search: copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig` and add a free key from [api.data.gov](https://api.data.gov/signup).
 3. pick an iphone simulator and press run.
 
-run the tests from the terminal:
+to put it on your own iphone, see [run on your iphone](docs/run-on-iphone.md).
 
+to fill the charts with 90 days of made-up data (debug builds only):
+
+```bash
+xcrun simctl launch booted com.divineib.fitvault -sample-history
 ```
+
+### run the tests
+
+```bash
 xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-## libraries
+## license
 
-- [sqlcipher](https://github.com/sqlcipher/SQLCipher.swift) for the encrypted database (bsd-style license). everything else uses apple frameworks.
+this project is licensed under the [mit license](LICENSE).
