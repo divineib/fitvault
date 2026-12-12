@@ -1,13 +1,14 @@
 <p align="center">
-  <img src="docs/assets/icon.png" alt="fitvault icon" width="160" />
+  <img src="docs/assets/icon.png" alt="fitvault icon" width="200" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/swift-1A7A52?style=flat-square&logo=swift&logoColor=white" alt="swift" />
-  <img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat-square&logo=swift&logoColor=white" alt="swiftui" />
-  <img src="https://img.shields.io/badge/ios_17+-1A7A52?style=flat-square&logo=apple&logoColor=white" alt="ios 17+" />
-  <img src="https://img.shields.io/badge/sqlcipher-1A7A52?style=flat-square&logo=sqlite&logoColor=white" alt="sqlcipher" />
-  <img src="https://img.shields.io/badge/tests-251_passing-0F6340?style=flat-square&logo=xcode&logoColor=white" alt="251 tests passing" />
+  <img src="https://img.shields.io/badge/swift-1A7A52?style=flat&logo=swift&logoColor=white" alt="swift" />
+  <img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat&logo=swift&logoColor=white" alt="swiftui" />
+  <img src="https://img.shields.io/badge/ios_17+-1A7A52?style=flat&logo=apple&logoColor=white" alt="ios 17+" />
+  <img src="https://img.shields.io/badge/sqlcipher-1A7A52?style=flat&logo=sqlite&logoColor=white" alt="sqlcipher" />
+  <img src="https://img.shields.io/badge/license-mit-1A7A52?style=flat" alt="mit license" />
+  <img src="https://img.shields.io/badge/tests-251_passing-0F6340?style=flat&logo=xcode&logoColor=white" alt="251 tests passing" />
 </p>
 
 # fitvault
@@ -17,10 +18,10 @@ a private health tracker for iphone. log workouts, meals, sleep, and weight. eve
 ## preview
 
 <p align="center">
-  <img src="docs/screenshots/66-home.png" width="170" alt="home tab" />
-  <img src="docs/screenshots/67-workout-editor.png" width="170" alt="workout editor" />
-  <img src="docs/screenshots/75-charts-7-days.png" width="170" alt="progress charts" />
-  <img src="docs/screenshots/79-security.png" width="170" alt="security checks" />
+  <img src="docs/screenshots/66-home.png" width="225" alt="home tab" />
+  <img src="docs/screenshots/67-workout-editor.png" width="225" alt="workout editor" />
+  <img src="docs/screenshots/75-charts-7-days.png" width="225" alt="progress charts" />
+  <img src="docs/screenshots/79-security.png" width="225" alt="security checks" />
 </p>
 
 ## documentation
@@ -51,3 +52,7 @@ xcrun simctl launch booted com.divineib.fitvault -sample-history
 ```bash
 xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
+
+## license
+
+[mit](LICENSE)

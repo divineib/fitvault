@@ -3,9 +3,9 @@
 the **body** tab holds your sleep and weight logs.
 
 <p align="center">
-  <img src="screenshots/72-body-tab.png" width="230" alt="body tab" />
-  <img src="screenshots/73-sleep-log.png" width="230" alt="sleep log" />
-  <img src="screenshots/74-weight-log.png" width="230" alt="weight log" />
+  <img src="screenshots/72-body-tab.png" width="270" alt="body tab" />
+  <img src="screenshots/73-sleep-log.png" width="270" alt="sleep log" />
+  <img src="screenshots/74-weight-log.png" width="270" alt="weight log" />
 </p>
 
 ## sleep

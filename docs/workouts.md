@@ -3,8 +3,8 @@
 log what you trained, with sets for lifting and minutes for cardio or stretching.
 
 <p align="center">
-  <img src="screenshots/67-workout-editor.png" width="230" alt="workout editor" />
-  <img src="screenshots/68-workout-history.png" width="230" alt="workout history" />
+  <img src="screenshots/67-workout-editor.png" width="300" alt="workout editor" />
+  <img src="screenshots/68-workout-history.png" width="300" alt="workout history" />
 </p>
 
 ## log a workout

@@ -3,9 +3,9 @@
 see how today is going, and how the last few weeks went.
 
 <p align="center">
-  <img src="screenshots/66-home.png" width="230" alt="home tab" />
-  <img src="screenshots/75-charts-7-days.png" width="230" alt="progress charts" />
-  <img src="screenshots/77-insights.png" width="230" alt="insights" />
+  <img src="screenshots/66-home.png" width="270" alt="home tab" />
+  <img src="screenshots/75-charts-7-days.png" width="270" alt="progress charts" />
+  <img src="screenshots/77-insights.png" width="270" alt="insights" />
 </p>
 
 ## home
@@ -21,7 +21,7 @@ tap **progress charts** on the home tab.
 - days you didn't log are left as gaps, and each chart says how many days you logged.
 
 <p align="center">
-  <img src="screenshots/76-charts-sleep-weight.png" width="230" alt="sleep and weight charts" />
+  <img src="screenshots/76-charts-sleep-weight.png" width="300" alt="sleep and weight charts" />
 </p>
 
 ## insights

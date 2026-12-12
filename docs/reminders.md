@@ -3,7 +3,7 @@
 a daily nudge to log your meals or your sleep.
 
 <p align="center">
-  <img src="screenshots/80-reminders.png" width="230" alt="reminders" />
+  <img src="screenshots/80-reminders.png" width="300" alt="reminders" />
 </p>
 
 ## turn them on

@@ -3,7 +3,7 @@
 your logs belong to you. you can take them with you or erase them.
 
 <p align="center">
-  <img src="screenshots/78-settings.png" width="230" alt="settings" />
+  <img src="screenshots/78-settings.png" width="300" alt="settings" />
 </p>
 
 ## export

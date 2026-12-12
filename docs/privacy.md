@@ -3,8 +3,8 @@
 fitvault keeps everything on your phone and locks it behind a pin or face id.
 
 <p align="center">
-  <img src="screenshots/81-lock-screen.png" width="230" alt="lock screen" />
-  <img src="screenshots/79-security.png" width="230" alt="security checks" />
+  <img src="screenshots/81-lock-screen.png" width="300" alt="lock screen" />
+  <img src="screenshots/79-security.png" width="300" alt="security checks" />
 </p>
 
 ## how your data is kept

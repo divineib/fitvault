@@ -3,9 +3,9 @@
 log what you ate. only calories and protein are required.
 
 <p align="center">
-  <img src="screenshots/69-meals-today.png" width="230" alt="meals by day" />
-  <img src="screenshots/70-food-search.png" width="230" alt="food search results" />
-  <img src="screenshots/71-serving-picker.png" width="230" alt="serving picker" />
+  <img src="screenshots/69-meals-today.png" width="270" alt="meals by day" />
+  <img src="screenshots/70-food-search.png" width="270" alt="food search results" />
+  <img src="screenshots/71-serving-picker.png" width="270" alt="serving picker" />
 </p>
 
 ## add a meal by hand

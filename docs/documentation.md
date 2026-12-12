@@ -1,5 +1,14 @@
 <p align="center">
-  <img src="assets/icon-docs.png" alt="fitvault docs icon" width="140" />
+  <img src="assets/icon-docs.png" alt="fitvault docs icon" width="160" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/swift-1A7A52?style=flat&logo=swift&logoColor=white" alt="swift" />
+  <img src="https://img.shields.io/badge/swiftui-1A7A52?style=flat&logo=swift&logoColor=white" alt="swiftui" />
+  <img src="https://img.shields.io/badge/ios_17+-1A7A52?style=flat&logo=apple&logoColor=white" alt="ios 17+" />
+  <img src="https://img.shields.io/badge/sqlcipher-1A7A52?style=flat&logo=sqlite&logoColor=white" alt="sqlcipher" />
+  <img src="https://img.shields.io/badge/license-mit-1A7A52?style=flat" alt="mit license" />
+  <img src="https://img.shields.io/badge/tests-251_passing-0F6340?style=flat&logo=xcode&logoColor=white" alt="251 tests passing" />
 </p>
 
 # fitvault documentation
