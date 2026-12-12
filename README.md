@@ -41,6 +41,8 @@ see the [documentation](docs/documentation.md) for how each part of the app work
 2. optional, for food search: copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig` and add a free key from [api.data.gov](https://api.data.gov/signup).
 3. pick an iphone simulator and press run.
 
+to put it on your own iphone, see [run on your iphone](docs/run-on-iphone.md).
+
 to fill the charts with 90 days of made-up data (debug builds only):
 
 ```bash

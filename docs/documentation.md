@@ -58,6 +58,12 @@ how each part of fitvault works.
       tech stack, project layout, tests, and sample data
     </td>
   </tr>
+  <tr>
+    <td colspan="2">
+      <a href="run-on-iphone.md"><b>run on your iphone</b></a><br/>
+      put the app on your own iphone with a mac and a free apple id
+    </td>
+  </tr>
 </table>
 
 ## project notes
