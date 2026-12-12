@@ -42,21 +42,4 @@ what fitvault is built with and how the project is laid out.
 |-- docs/                  # this documentation, the backlog, and screenshots
 ```
 
-## tests
-
-```bash
-xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platform=iOS Simulator,name=iPhone 17'
-```
-
-## sample data
-
-debug builds can fill the app with 90 days of made-up meals, sleep, and weight, so the charts and insights have something to show:
-
-```bash
-xcrun simctl launch booted com.divineib.fitvault -sample-history
-```
-
-## food search key
-
-food search needs a free key from [api.data.gov](https://api.data.gov/signup). copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig` and put the key there. that file is ignored by git, so the key never ends up in the repo.
-
+to build, run, and test it, see [getting started](../README.md#getting-started).

@@ -25,7 +25,7 @@ a private health tracker for iphone. log workouts, meals, sleep, and weight. eve
 
 ## documentation
 
-how each part of the app works, plus the tech stack and project notes, is in the [documentation](docs/documentation.md).
+see the [documentation](docs/documentation.md) for how each part of the app works.
 
 ## getting started
 
@@ -39,12 +39,6 @@ how each part of the app works, plus the tech stack and project notes, is in the
 1. clone the repo and open `fitvault.xcodeproj`.
 2. optional, for food search: copy `Config/secrets.example.xcconfig` to `Config/secrets.xcconfig` and add a free key from [api.data.gov](https://api.data.gov/signup).
 3. pick an iphone simulator and press run.
-
-```bash
-git clone https://github.com/divineib/fitvault.git
-cd fitvault
-open fitvault.xcodeproj
-```
 
 to fill the charts with 90 days of made-up data (debug builds only):
 

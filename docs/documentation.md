@@ -4,7 +4,7 @@
 
 # fitvault documentation
 
-how each part of fitvault works. start with the area you want, or read them in order.
+how each part of fitvault works.
 
 ## guides
 
@@ -55,6 +55,4 @@ how each part of fitvault works. start with the area you want, or read them in o
 
 - [backlog](backlog.md): every user story, built over four sprints, also tracked on the [project board](https://github.com/users/divineib/projects/2)
 - [final self-test](final-self-test.md): a full run through the finished app
-- [sprint 1 self-test](sprint1-self-test.md)
-- [usda api spike](spike-usda-api.md)
 - [screenshots](screenshots/)

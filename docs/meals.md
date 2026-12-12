@@ -26,4 +26,3 @@ only the words you search for are sent to the usda food database. if you're offl
 
 - meals are grouped by day, and each day shows its totals against your goals.
 - swipe a meal to delete it. the app asks first.
-- set your calorie and protein goals in **settings**, then **daily goals**.
