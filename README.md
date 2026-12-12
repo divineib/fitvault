@@ -55,4 +55,4 @@ xcodebuild test -project fitvault.xcodeproj -scheme fitvault -destination 'platf
 
 ## license
 
-fitvault is open source under the [mit license](LICENSE).
+this project is licensed under the [mit license](LICENSE).
